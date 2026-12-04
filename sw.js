@@ -17,8 +17,8 @@ self.addEventListener("fetch", event => {
   const url = new URL(request.url);
   if (url.origin !== self.location.origin) return;
 
-  // Live streams never belong in the offline shell cache.
-  if (url.pathname === "/api/stream" || url.pathname.endsWith(".apk")) {
+  // Keep streams, APKs, and the current station report out of the shell cache.
+  if (url.pathname === "/api/stream" || url.pathname.endsWith(".apk") || url.pathname.endsWith("/station-status.json")) {
     event.respondWith(fetch(request));
     return;
   }
