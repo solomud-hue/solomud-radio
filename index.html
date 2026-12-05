@@ -887,6 +887,7 @@ body.eq-fullscreen-open{overflow:hidden}
 <script src="https://cdn.jsdelivr.net/npm/hls.js@1.5.17/dist/hls.min.js"></script>
 <script>
 const countries={Moldova:{flag:"🇲🇩",title:"Радио Молдовы"},Russia:{flag:"🇷🇺",title:"Радио России"},Romania:{flag:"🇷🇴",title:"Радио Румынии"},Dixi:{flag:"📻",title:"Каналы HIT FM"}};
+const SVOE_FM={stationuuid:"d36206f1-a504-4507-8201-d631b3a59f8c",name:"Своё FM",url:"https://h.getradio.me/svoefm/hls.m3u8",url_resolved:"https://h.getradio.me/svoefm/hls.m3u8",country:"Russia",countrycode:"RU",stationCountry:"Russia",tags:"deep house, dance",bitrate:128,hls:1};
 const HIT_FM_CARD_LOGO="https://hitfm.md/img/channel/FD2xq5aZnF3oSabfMpUfNjRGijKCL8WT.png";
 const DIXI_HIT_FM_STATIONS=[
  {stationuuid:"solomud-dixi-hitfm-best",name:"HIT FM Best Hits",url:"https://radio3.dixi.md/listen/hit_fm_best_hits/hitfm_besthits128.aac",country:"Moldova",countrycode:"MD",tags:"hits,pop",bitrate:128,lastcheckok:1,clickcount:11},
@@ -1163,7 +1164,7 @@ function render(){
  const saved=(()=>{try{return JSON.parse(localStorage.getItem("solomud-fav-stations")||"{}")}catch{return{}}})();
  let source=viewMode==="favorites"?Object.values(saved):all;
  let list=source.filter(s=>(s.name+" "+(s.tags||"")+" "+(s.state||"")).toLowerCase().includes(q)).filter(s=>!hideAdultContent||!isAdultStation(s)).filter(s=>stationMatchesGenre(s,selectedGenre));
- list.sort((a,b)=>(country==="Russia"&&viewMode==="all"?((/^(?:кекс|keks|kex)\s*(?:fm|фм)$/i.test(b.name)?2:b.stationuuid==="solomud-pioner-fm"?1:0)-(/^(?:кекс|keks|kex)\s*(?:fm|фм)$/i.test(a.name)?2:a.stationuuid==="solomud-pioner-fm"?1:0)):0)||(sort==="name"?a.name.localeCompare(b.name):sort==="bitrate"?(b.bitrate||0)-(a.bitrate||0):(country==="Russia"&&viewMode==="all"?((b.stationuuid==="solomud-dfm-moscow")-(a.stationuuid==="solomud-dfm-moscow")):0)||(b.votes||0)-(a.votes||0)));
+ list.sort((a,b)=>(country==="Russia"&&viewMode==="all"?Number(b.stationuuid===SVOE_FM.stationuuid)-Number(a.stationuuid===SVOE_FM.stationuuid):0)||(country==="Russia"&&viewMode==="all"?((/^(?:кекс|keks|kex)\s*(?:fm|фм)$/i.test(b.name)?2:b.stationuuid==="solomud-pioner-fm"?1:0)-(/^(?:кекс|keks|kex)\s*(?:fm|фм)$/i.test(a.name)?2:a.stationuuid==="solomud-pioner-fm"?1:0)):0)||(sort==="name"?a.name.localeCompare(b.name):sort==="bitrate"?(b.bitrate||0)-(a.bitrate||0):(country==="Russia"&&viewMode==="all"?((b.stationuuid==="solomud-dfm-moscow")-(a.stationuuid==="solomud-dfm-moscow")):0)||(b.votes||0)-(a.votes||0)));
  $("count").textContent=viewMode==="favorites"?tr("Избранное: ")+list.length+(language==="en"?" stations":language==="ro"?" posturi":" станций"):list.length+(language==="en"?" stations":language==="ro"?" posturi":" станций");
  if(viewMode==="favorites")$("countryTitle").textContent=tr("★ Моё избранное");else $("countryTitle").textContent=countries[country].flag+" "+tr(countries[country].title);
  $("favCount").textContent=favs().length;
@@ -1224,6 +1225,11 @@ async function load(){
  const stationLimit=1000;
  all=all.slice(0,stationLimit).map((s,index)=>({...s,stationNo:index+1,stationCountry:country==="Dixi"?"Moldova":country}));
  if(country==="Russia"){all=all.filter(s=>s.stationuuid!=="solomud-pioner-fm");all.unshift({stationuuid:"solomud-pioner-fm",name:"Пионер FM",url:"https://ppr.status-media.ru/ppr128.mp3",url_resolved:"https://listen9.myradio24.com/pionerfm_256",favicon:"https://top-radio.ru/assets/image/radio/180/pioner-fm.png",country:"Russia",countrycode:"RU",stationCountry:"Russia",tags:"pop, dance",bitrate:256,clickcount:1000000});}
+ if(country==="Russia"){
+   all=all.filter(s=>s.stationuuid!==SVOE_FM.stationuuid && (s.url_resolved||s.url)!==SVOE_FM.url && !/^(?:сво[её]|svoe)\s*[- ]?(?:fm|фм)$/i.test(s.name.trim()));
+   all.unshift({...SVOE_FM,stationNo:1});
+   all.forEach((s,i)=>{s.stationNo=i+1});
+ }
  waveCatalogReady=true;renderMyWave();
  const savedNow=savedStations();all.forEach(s=>{const id=stationId(s);if(favs().includes(id))savedNow[id]=s});localStorage.setItem("solomud-fav-stations",JSON.stringify(savedNow));
  if(all.length){
