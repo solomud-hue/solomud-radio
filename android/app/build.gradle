@@ -10,8 +10,8 @@ android {
         applicationId 'md.solomud.radio'
         minSdk 24
         targetSdk 35
-        versionCode 4
-        versionName '1.1.2'
+        versionCode 5
+        versionName '1.2.0'
     }
 
     buildTypes {
@@ -33,3 +33,22 @@ dependencies {
     implementation 'androidx.media3:media3-session:1.6.1'
     implementation 'androidx.webkit:webkit:1.12.1'
 }
+
+// Bundle the project's verified station snapshot for cold starts from the car.
+def catalogAssets = layout.buildDirectory.dir('generated/carCatalog')
+def catalogTask = tasks.register('generateCarCatalog') {
+    def snapshot = rootProject.file('../station-status.json')
+    inputs.file(snapshot)
+    outputs.dir(catalogAssets)
+    doLast {
+        def stations = new groovy.json.JsonSlurper().parse(snapshot).stations
+        def rows = stations.findAll { id, row -> row.working && row.streamUrl?.startsWith('https://') }
+                .collect { id, row -> [stationuuid: id, name: row.name, country: row.country, url: row.streamUrl] }
+                .sort { a, b -> a.name.compareToIgnoreCase(b.name) }
+        def directory = catalogAssets.get().asFile
+        directory.mkdirs()
+        new File(directory, 'car-stations.json').setText(groovy.json.JsonOutput.toJson(rows), 'UTF-8')
+    }
+}
+android.sourceSets.main.assets.srcDir(catalogAssets)
+tasks.named('preBuild').configure { dependsOn(catalogTask) }
