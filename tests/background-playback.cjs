@@ -31,6 +31,11 @@ vm.runInContext(extract('const nativeRadio=', 'const audioListeners=')+extract('
  context.setSleepTimer(15);assert.deepEqual(calls.at(-1),{type:'sleep',minutes:15});
  context.setSleepTimer(0);assert.deepEqual(calls.at(-1),{type:'sleep',minutes:0});
  await context.playStation({id:'c',name:'C',url:'http://radio.test/c'});assert.equal(context.playbackState,'failed');
+ const car={id:'d',name:'D',url:'https://radio.test/d'};
+ context.window.onNativeRadioState({state:'playing',request:'car/d',station:car});
+ assert.equal(context.current.name,'D');assert.equal(context.playing,true);
+ context.window.onNativeRadioState({state:'paused',request:second,station:a});
+ assert.equal(context.current.name,'D');assert.equal(context.playing,true);
  // Mobile browser bypasses AudioContext; desktop retains the real analyser.
  const spectrum=extract('function resumeSpectrumAudio(){','function resetSpectrumElement(');
  let created=0;

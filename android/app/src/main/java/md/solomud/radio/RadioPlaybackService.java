@@ -14,18 +14,18 @@ import androidx.media3.common.PlaybackException;
 import androidx.media3.common.Player;
 import androidx.media3.exoplayer.ExoPlayer;
 import androidx.media3.session.MediaSession;
-import androidx.media3.session.MediaSessionService;
+import androidx.media3.session.MediaLibraryService;
 import androidx.media3.session.SessionCommand;
 import androidx.media3.session.SessionResult;
 import com.google.common.util.concurrent.Futures;
 import com.google.common.util.concurrent.ListenableFuture;
 
 /** Owns audio independently of the WebView, Activity and JavaScript timers. */
-public final class RadioPlaybackService extends MediaSessionService {
+public final class RadioPlaybackService extends MediaLibraryService {
     static final String SLEEP = "md.solomud.radio.SLEEP";
     private final Handler handler = new Handler(Looper.getMainLooper());
     private ExoPlayer player;
-    private MediaSession session;
+    private MediaLibrarySession session;
     private PowerManager.WakeLock retryLock;
     private int retries;
     private static final long BUFFER_TIMEOUT_MS = 30000L;
@@ -81,10 +81,9 @@ public final class RadioPlaybackService extends MediaSessionService {
         });
         PendingIntent activity = PendingIntent.getActivity(this, 0,
                 new Intent(this, MainActivity.class), PendingIntent.FLAG_IMMUTABLE | PendingIntent.FLAG_UPDATE_CURRENT);
-        session = new MediaSession.Builder(this, player).setSessionActivity(activity)
-                .setCallback(new MediaSession.Callback() {
+        session = new MediaLibrarySession.Builder(this, player, new CarCatalog(this) {
                     @Override public MediaSession.ConnectionResult onConnect(MediaSession s, MediaSession.ControllerInfo controller) {
-                        MediaSession.ConnectionResult result = MediaSession.Callback.super.onConnect(s, controller);
+                        MediaSession.ConnectionResult result = super.onConnect(s, controller);
                         if (!getPackageName().equals(controller.getPackageName())) return result;
                         return new MediaSession.ConnectionResult.AcceptedResultBuilder(s)
                                 .setAvailableSessionCommands(result.availableSessionCommands.buildUpon()
@@ -98,7 +97,7 @@ public final class RadioPlaybackService extends MediaSessionService {
                         if (minutes > 0) handler.postDelayed(sleep, minutes * 60000L);
                         return Futures.immediateFuture(new SessionResult(SessionResult.RESULT_SUCCESS));
                     }
-                }).build();
+                }).setSessionActivity(activity).build();
     }
 
     private void scheduleRetry() {
@@ -117,7 +116,7 @@ public final class RadioPlaybackService extends MediaSessionService {
         handler.removeCallbacks(retry);
         if (retryLock.isHeld()) retryLock.release();
     }
-    @Override public MediaSession onGetSession(MediaSession.ControllerInfo controller) { return session; }
+    @Override public MediaLibrarySession onGetSession(MediaSession.ControllerInfo controller) { return session; }
     @Override public void onDestroy() {
         handler.removeCallbacksAndMessages(null);
         cancelRetry();

@@ -983,7 +983,9 @@ const nativeRadio=!!(window.SolomudNative&&typeof window.SolomudNative.postMessa
 let nativeRequest=null;
 function nativeCommand(command){if(nativeRadio)window.SolomudNative.postMessage(JSON.stringify(command))}
 window.onNativeRadioState=function(data){
- if(!nativeRadio||(nativeRequest&&data.request&&data.request!==nativeRequest))return;
+ if(!nativeRadio)return;
+ if(typeof data.request==='string'&&data.request.startsWith('car/'))nativeRequest=data.request;
+ if(nativeRequest&&data.request&&data.request!==nativeRequest)return;
  if(data.station&&data.station.name){current=data.station;rememberLastStation(current);$('nowName').textContent=current.name}
  if(!current)return;
  playing=data.state==='playing';wantsPlayback=playing||data.state==='buffering';switchingStream=false;
