@@ -1265,7 +1265,23 @@ async function load(){
  waveCatalogReady=true;renderMyWave();
  const savedNow=savedStations();all.forEach(s=>{const id=stationId(s);if(favs().includes(id))savedNow[id]=s});localStorage.setItem("solomud-fav-stations",JSON.stringify(savedNow));
  if(all.length){
+  let stationToResume=null;
+  if(pendingAutoResumeStation&&!pendingSharedStation){
+   stationToResume=all.find(s=>stationId(s)===stationId(pendingAutoResumeStation))||null;
+   pendingAutoResumeStation=null;
+   if(stationToResume){
+    current=stationToResume;
+    rememberLastStation(stationToResume);
+    $("nowName").textContent=stationToResume.name;
+    $("nowMeta").textContent=(stationToResume.stationCountry&&countries[stationToResume.stationCountry]?countries[stationToResume.stationCountry].flag+" · ":"")+(stationToResume.bitrate?stationToResume.bitrate+" "+tr("кбит/с"):tr("Качество зависит от станции"));
+   }else{
+    current=null;
+    try{localStorage.removeItem(lastStationKey)}catch{}
+    updatePlayer();
+   }
+  }
   all.slice(0,4).forEach(preconnectStation);render();
+  if(stationToResume)playStation(stationToResume,{preserveClosedScreen:true});
   if(pendingSharedStation){
    const shared=findStation(pendingSharedStation);pendingSharedStation=null;
    if(shared){current=shared;$("nowName").textContent=shared.name;$("nowMeta").textContent=(shared.stationCountry?countries[shared.stationCountry].flag+" · ":"")+(shared.bitrate?shared.bitrate+" "+tr("кбит/с"):tr("Качество зависит от станции"));openStationScreen(shared);$("stationScreenHint").textContent=tr("Нажми ▶, чтобы включить эфир");updatePlayer();updateListenerCount();}
@@ -2077,9 +2093,10 @@ function initAtmosphere(){
  });
 })();
 const restoredLastStation=restoreLastStation();
-// Try to resume the last station on entry. Browsers may block audible autoplay;
-// playStation keeps the station selected so the listener can press Play once.
-if(restoredLastStation&&!pendingSharedStation)playStation(restoredLastStation,{preserveClosedScreen:true});
+// Resolve the saved station against the freshly loaded catalogue before playback.
+// Cached stream URLs can expire or become unavailable; never start them before refresh.
+let pendingAutoResumeStation=restoredLastStation&&!pendingSharedStation?restoredLastStation:null;
+if(pendingAutoResumeStation&&["Moldova","Russia","Romania","Dixi"].includes(pendingAutoResumeStation.stationCountry))country=pendingAutoResumeStation.stationCountry;
 initWebMediaSession();
 if(nativeRadio)nativeCommand({type:"state"});
 initAtmosphere();
