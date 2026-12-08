@@ -6,7 +6,7 @@ on:
       - "scripts/check_streams.py"
       - ".github/workflows/check-radio-streams.yml"
   schedule:
-    - cron: "15 4 * * *"
+    - cron: "0 */6 * * *"
   workflow_dispatch:
 
 permissions:
