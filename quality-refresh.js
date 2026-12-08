@@ -5,7 +5,7 @@
     ru: {
       title: "Создано для дороги",
       body: "Полноценный Android Auto · управление с экрана автомобиля · Bluetooth",
-      version: "Скачать приложение для Android",
+      version: "APK-файл · Android Auto",
       help: "Как установить APK",
       steps: ["Скачайте APK-файл на телефон.", "Если Android попросит, разрешите браузеру устанавливать неизвестные приложения.", "Откройте скачанный файл и подтвердите установку."],
       note: "После установки подключите телефон к совместимой системе Android Auto. Bluetooth также поддерживается.",
@@ -14,7 +14,7 @@
     en: {
       title: "Made for the road",
       body: "Android Auto support · controls on your car display · Bluetooth",
-      version: "Download the Android app",
+      version: "APK · Android Auto",
       help: "How to install the APK",
       steps: ["Download the APK file to your phone.", "If Android asks, allow your browser to install unknown apps.", "Open the downloaded file and confirm installation."],
       note: "After installation, connect your phone to a compatible Android Auto system. Bluetooth is also supported.",
@@ -23,7 +23,7 @@
     ro: {
       title: "Creat pentru drum",
       body: "Compatibilitate Android Auto · control de pe ecranul mașinii · Bluetooth",
-      version: "Descarcă aplicația pentru Android",
+      version: "APK · Android Auto",
       help: "Cum instalezi fișierul APK",
       steps: ["Descarcă fișierul APK pe telefon.", "Dacă Android solicită, permite browserului instalarea aplicațiilor necunoscute.", "Deschide fișierul descărcat și confirmă instalarea."],
       note: "După instalare, conectează telefonul la un sistem compatibil Android Auto. Este acceptat și Bluetooth.",
@@ -43,6 +43,7 @@
     setText("solomud-auto-title", "🚘 " + t.title);
     setText("solomud-auto-copy", t.body);
     setText("solomud-download-meta", t.version);
+    setText("downloadAndroidLabel", getLang() === "ru" ? "Скачать приложение для Android" : getLang() === "en" ? "Download the Android app" : "Descarcă aplicația pentru Android");
     setText("solomud-install-help", t.help);
     setText("solomud-install-note", t.note);
     setText("installAppLabel", t.pwa);
