@@ -2076,7 +2076,10 @@ function initAtmosphere(){
   updateFavorite();render();inform(add?'Добавлено в избранное':'Удалено из избранного');
  });
 })();
-restoreLastStation();
+const restoredLastStation=restoreLastStation();
+// Try to resume the last station on entry. Browsers may block audible autoplay;
+// playStation keeps the station selected so the listener can press Play once.
+if(restoredLastStation&&!pendingSharedStation)playStation(restoredLastStation,{preserveClosedScreen:true});
 initWebMediaSession();
 if(nativeRadio)nativeCommand({type:"state"});
 initAtmosphere();
