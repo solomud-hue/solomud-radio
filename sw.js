@@ -1,4 +1,4 @@
-const CACHE_NAME = "solomud-radio-shell-v9";
+const CACHE_NAME = "solomud-radio-shell-v10";
 const SHELL_FILES = ["./", "./manifest.webmanifest", "./icons/radio.svg"];
 
 self.addEventListener("install", event => {
@@ -29,15 +29,26 @@ self.addEventListener("fetch", event => {
     return;
   }
 
-  // Quality-refresh assets must revalidate on every online load; use cache only offline.
+  // Network First for refreshed assets; await cache writes and fall back only when offline.
   if (url.pathname.endsWith("/quality-refresh.css") || url.pathname.endsWith("/quality-refresh.js")) {
-    event.respondWith(fetch(request).then(response => {
-      if (response.ok) {
-        const copy = response.clone();
-        caches.open(CACHE_NAME).then(cache => cache.put(request, copy));
+    event.respondWith((async () => {
+      try {
+        const response = await fetch(request);
+        if (response.ok) {
+          try {
+            const cache = await caches.open(CACHE_NAME);
+            await cache.put(request, response.clone());
+          } catch (cacheError) {
+            console.warn("Could not cache quality-refresh asset:", cacheError);
+          }
+        }
+        return response;
+      } catch (networkError) {
+        const cached = await caches.match(request);
+        if (cached) return cached;
+        throw networkError;
       }
-      return response;
-    }).catch(() => caches.match(request)));
+    })());
     return;
   }
 
