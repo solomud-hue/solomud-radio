@@ -1391,7 +1391,7 @@ async function tryStreamOnce(url){
  });
 }
 async function playStation(s,options={}){
- if(current&&stationId(current)===stationId(s)&&wantsPlayback){stopPlayback();return}
+ if(current&&stationId(current)===stationId(s)&&wantsPlayback&&!options.force){stopPlayback();return}
  resumeSpectrumAudio();
  const request=++streamRequest;++eqRequest;if(cancelStreamAttempt)cancelStreamAttempt();
  clearTimeout(waitingTimer);waitingTimer=null;switchingStream=true;wantsPlayback=true;
@@ -2120,7 +2120,7 @@ if(nativeRadio)nativeCommand({type:"state"});
 initAtmosphere();
 initReceiver();
 $("waveSurprise").addEventListener("click",surpriseWave);renderMyWave();
-updateWorldClocks();setInterval(updateWorldClocks,1000);translatePage();setLanguage(language);selectCountry(country);
+updateWorldClocks();setInterval(updateWorldClocks,1000);translatePage();setLanguage(language);if(pendingAutoResumeStation&&!pendingSharedStation)playStation(pendingAutoResumeStation,{preserveClosedScreen:true,force:true});selectCountry(country);
 const installButton=$("installApp");let deferredInstallPrompt=null;
 function appIsInstalled(){return window.matchMedia("(display-mode: standalone)").matches||navigator.standalone===true}
 function refreshInstallButton(){installButton.hidden=appIsInstalled()}
