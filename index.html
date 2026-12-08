@@ -2079,7 +2079,7 @@ function initAtmosphere(){
 const restoredLastStation=restoreLastStation();
 // Try to resume the last station on entry. Browsers may block audible autoplay;
 // playStation keeps the station selected so the listener can press Play once.
-if(restoredLastStation)playStation(restoredLastStation,{preserveClosedScreen:true});
+if(restoredLastStation&&!pendingSharedStation)playStation(restoredLastStation,{preserveClosedScreen:true});
 initWebMediaSession();
 if(nativeRadio)nativeCommand({type:"state"});
 initAtmosphere();
