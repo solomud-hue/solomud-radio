@@ -668,6 +668,19 @@ body.eq-fullscreen-open{overflow:hidden}
  .station-screen[data-receiver="retro"] .wood-antenna-aura{animation:none;opacity:.3}
 }
 
+
+/* Compact country clocks: visible directly beneath the country selector */
+.world-clock{margin:10px 0 18px!important;padding:9px 12px!important;border-radius:13px!important;box-shadow:none!important}
+.world-clock-head{margin-bottom:6px!important}
+.world-clock-head h2{font-size:13px!important}
+.world-clock-head span{font-size:9px!important}
+.clock-grid{gap:7px!important}
+.clock-card{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:6px 10px!important;border-radius:9px!important}
+.clock-card>span{font-size:11px!important;white-space:nowrap}
+.clock-card time{margin:0!important;font-size:18px!important;letter-spacing:0!important}
+.clock-card small{display:none!important}
+@media(max-width:650px){.world-clock{margin:8px 0 14px!important;padding:7px 8px!important}.clock-grid{gap:5px!important}.clock-card{flex-direction:column;gap:2px;padding:6px 3px!important}.clock-card>span{font-size:9px!important}.clock-card time{font-size:15px!important}.world-clock-head h2{font-size:12px!important}}
+@media(max-width:390px){.clock-card time{font-size:14px!important}}
 </style><link rel="stylesheet" href="./quality-refresh.css?v=2">
 </head>
 <body><main class="wrap">
@@ -715,6 +728,14 @@ body.eq-fullscreen-open{overflow:hidden}
   <span class="country-identity"><span class="country-info"><strong>HIT FM</strong><small>11 каналов · radio3.dixi.md</small></span></span>
  </button>
 </section>
+<section class="world-clock" aria-label="Местное время">
+ <div class="world-clock-head"><h2 id="worldClockTitle">Время в столицах</h2><span id="worldClockNote">Обновляется автоматически</span></div>
+ <div class="clock-grid">
+  <article class="clock-card"><span id="clockCityMoldova">Кишинёв</span><time id="clockMoldova" aria-label="Местное время Кишинёва">--:--:--</time><small>Europe/Chisinau</small></article>
+  <article class="clock-card"><span id="clockCityRussia">Москва</span><time id="clockRussia" aria-label="Местное время Москвы">--:--:--</time><small>Europe/Moscow</small></article>
+  <article class="clock-card"><span id="clockCityRomania">Бухарест</span><time id="clockRomania" aria-label="Местное время Бухареста">--:--:--</time><small>Europe/Bucharest</small></article>
+ </div>
+</section>
 <div class="sectionhead"><h2 id="countryTitle">🇲🇩 Радио Молдовы</h2><span class="count" id="count">Загружаем станции…</span></div>
 <div class="viewtabs" role="group" aria-label="Каталог станций"><button class="viewtab active" id="allTab" type="button">Все станции</button><button class="viewtab" id="favTab" type="button">★ Избранное <span id="favCount">0</span></button></div>
 <div class="toolbar"><input class="search" id="search" placeholder="Найти радиостанцию…" aria-label="Поиск станции"><select class="select" id="sort"><option value="votes">Популярные</option><option value="name">По названию</option><option value="bitrate">По качеству потока</option></select></div>
@@ -738,14 +759,7 @@ body.eq-fullscreen-open{overflow:hidden}
 </section>
 <div class="stations" id="stations"><div class="empty">Подключаем каталог радиостанций…</div></div>
 <div class="notice"><strong>О качестве звука.</strong> Плеер воспроизводит качество, которое передаёт сама радиостанция. Если станция вещает в 320 кбит/с, вы услышите именно этот поток; повысить качество исходного эфира плеер не может.</div>
-<footer><section class="world-clock" aria-label="Местное время">
- <div class="world-clock-head"><h2 id="worldClockTitle">Время в столицах</h2><span id="worldClockNote">Обновляется автоматически</span></div>
- <div class="clock-grid">
-  <article class="clock-card"><span id="clockCityMoldova">Кишинёв</span><time id="clockMoldova" aria-label="Местное время Кишинёва">--:--:--</time><small>Europe/Chisinau</small></article>
-  <article class="clock-card"><span id="clockCityRussia">Москва</span><time id="clockRussia" aria-label="Местное время Москвы">--:--:--</time><small>Europe/Moscow</small></article>
-  <article class="clock-card"><span id="clockCityRomania">Бухарест</span><time id="clockRomania" aria-label="Местное время Бухареста">--:--:--</time><small>Europe/Bucharest</small></article>
- </div>
-</section><span class="brand-word"><span class="brand-solomud">Solomud</span> <span class="brand-web">Web</span> <span class="brand-radio">Radio</span></span> · Бесплатное интернет-радио · Каталог предоставляется Radio Browser</footer>
+<footer><span class="brand-word"><span class="brand-solomud">Solomud</span> <span class="brand-web">Web</span> <span class="brand-radio">Radio</span></span> · Бесплатное интернет-радио · Каталог предоставляется Radio Browser</footer>
 </main>
 <div class="player" id="bottomPlayer" role="region" aria-label="Управление радио">
  <div class="playerinner">
