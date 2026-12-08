@@ -949,7 +949,7 @@ Object.assign(translations.en,{
  "Отмена":"Cancel",
  "Отправить":"Send",
  "Отправка…":"Sending…",
- "Спасибо! Сообщение отправлено.":"Thanks! Report sent.",
+ "Жалоба сохранена.":"Report saved.",
  "Об этой станции уже сообщили недавно.":"This station was already reported recently.",
  "Не удалось отправить. Попробуйте позже.":"Failed to send. Try again later.",
  "Закрыть окно":"Close dialog"
@@ -964,7 +964,7 @@ Object.assign(translations.ro,{
  "Отмена":"Anulează",
  "Отправить":"Trimite",
  "Отправка…":"Se trimite…",
- "Спасибо! Сообщение отправлено.":"Mulțumim! Raportul a fost trimis.",
+ "Жалоба сохранена.":"Raportul a fost salvat.",
  "Об этой станции уже сообщили недавно.":"Acest post a fost raportat recent.",
  "Не удалось отправить. Попробуйте позже.":"Eroare la trimitere. Încearcă mai târziu.",
  "Закрыть окно":"Închide fereastra"
@@ -2161,7 +2161,7 @@ if("serviceWorker" in navigator)navigator.serviceWorker.register("./sw.js").catc
  const form=document.getElementById("reportForm");
  if(!modal||!form)return;
  const labels={btn:"Не играет?",title:"Сообщить о проблеме",noSound:"🔇 Нет звука",streamError:"⚠️ Ошибка потока",wrongStation:"📻 Не та станция",other:"💬 Другое",cancel:"Отмена",send:"Отправить"};
- const statusLabels={sending:"Отправка…",success:"Спасибо! Сообщение отправлено.",duplicate:"Об этой станции уже сообщили недавно.",error:"Не удалось отправить. Попробуйте позже."};
+ const statusLabels={sending:"Отправка…",success:"Жалоба сохранена.",duplicate:"Об этой станции уже сообщили недавно.",error:"Не удалось отправить. Попробуйте позже."};
  const statusNode=document.getElementById("reportStatusMsg");
  const submit=document.getElementById("reportSubmitBtn");
  const stationLabel=document.getElementById("reportStationLabel");
@@ -2234,12 +2234,12 @@ if("serviceWorker" in navigator)navigator.serviceWorker.register("./sw.js").catc
    if(!response.ok)throw new Error("report_failed");
    if(result.status==="already_reported"){
     setStatus("duplicate","duplicate");
-   }else if(result.ok&&result.status==="sent"){
+   }else if(result.ok&&result.status==="received"){
     setStatus("success","success");
    }else{
     throw new Error("report_failed");
    }
-   if(result.status==="sent"||result.status==="already_reported"){
+   if(result.status==="received"||result.status==="already_reported"){
     window.setTimeout(()=>{
      if(!modal.hidden){sending=false;modal.hidden=true;document.body.classList.remove("report-modal-open");selectedStation=null;submit.disabled=false;}
     },1800);
