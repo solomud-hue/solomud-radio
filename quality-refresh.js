@@ -4,21 +4,21 @@
   const translations = {
     ru: {
       title: "Создано для дороги", body: "Полноценный Android Auto · управление с экрана автомобиля · Bluetooth",
-      version: "Android APK · версия 1.2.0 · около 3,6 МБ",
+      version: "Скачать приложение для Android",
       help: "Как установить APK", steps: ["Скачайте APK-файл на телефон.", "Если Android попросит, разрешите браузеру устанавливать неизвестные приложения.", "Откройте скачанный файл и подтвердите установку."],
       note: "После установки подключите телефон к совместимой системе Android Auto. Bluetooth также поддерживается.",
       pwa: "Установить веб-приложение"
     },
     en: {
       title: "Made for the road", body: "Android Auto support · controls on your car display · Bluetooth",
-      version: "Android APK · version 1.2.0 · approx. 3.6 MB",
+      version: "Download the Android app",
       help: "How to install the APK", steps: ["Download the APK file to your phone.", "If Android asks, allow your browser to install unknown apps.", "Open the downloaded file and confirm installation."],
       note: "After installation, connect your phone to a compatible Android Auto system. Bluetooth is also supported.",
       pwa: "Install the web app"
     },
     ro: {
       title: "Creat pentru drum", body: "Compatibilitate Android Auto · control de pe ecranul mașinii · Bluetooth",
-      version: "Android APK · versiunea 1.2.0 · aproximativ 3,6 MB",
+      version: "Descarcă aplicația pentru Android",
       help: "Cum instalezi fișierul APK", steps: ["Descarcă fișierul APK pe telefon.", "Dacă Android solicită, permite browserului instalarea aplicațiilor necunoscute.", "Deschide fișierul descărcat și confirmă instalarea."],
       note: "După instalare, conectează telefonul la un sistem compatibil Android Auto. Este acceptat și Bluetooth.",
       pwa: "Instalează aplicația web"
