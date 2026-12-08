@@ -1,4 +1,4 @@
-const CACHE_NAME = "solomud-radio-shell-v10";
+const CACHE_NAME = "solomud-radio-shell-v11";
 const SHELL_FILES = ["./", "./manifest.webmanifest", "./icons/radio.svg"];
 
 self.addEventListener("install", event => {
@@ -33,7 +33,7 @@ self.addEventListener("fetch", event => {
   if (url.pathname.endsWith("/quality-refresh.css") || url.pathname.endsWith("/quality-refresh.js")) {
     event.respondWith((async () => {
       try {
-        const response = await fetch(request);
+        const response = await fetch(new Request(request, { cache: "no-store" }));
         if (response.ok) {
           try {
             const cache = await caches.open(CACHE_NAME);
@@ -53,7 +53,7 @@ self.addEventListener("fetch", event => {
   }
 
   if (request.mode === "navigate") {
-    event.respondWith(fetch(request).then(response => {
+    event.respondWith(fetch(new Request(request, { cache: "no-store" })).then(response => {
       const copy = response.clone();
       caches.open(CACHE_NAME).then(cache => cache.put("./", copy));
       return response;
