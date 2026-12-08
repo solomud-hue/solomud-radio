@@ -1436,10 +1436,8 @@ async function tryAutoSkipNextStation(failedStation,reason){
  const cards=[...document.querySelectorAll("#stations [data-station]")];
  const ids=cards.map(card=>card.dataset.station).filter(Boolean);
  const start=ids.indexOf(failedId);
- const nextId=ids.find((id,index)=>{
-  const distance=(index-start+ids.length)%ids.length;
-  return distance>0&&!brokenStationIds.has(id);
- });
+ const ordered=start>=0?[...ids.slice(start+1),...ids.slice(0,start)]:ids;
+ const nextId=ordered.find(id=>id!==failedId&&!brokenStationIds.has(id));
  if(consecutiveSkipFailures>=MAX_AUTO_SKIP_FAILURES||!nextId){
   wantsPlayback=false;switchingStream=false;playing=false;stopListening();
   consecutiveSkipFailures=0;
