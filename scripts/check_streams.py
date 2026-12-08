@@ -7,22 +7,34 @@ import subprocess
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from pathlib import Path
 
+# Use concrete Radio Browser mirrors only; avoid the unstable all.* DNS balancer.
 API_HOSTS = [
-    "https://all.api.radio-browser.info",
     "https://de1.api.radio-browser.info",
-    "https://at1.api.radio-browser.info",
     "https://nl1.api.radio-browser.info",
+    "https://at1.api.radio-browser.info",
 ]
 COUNTRIES = {"Moldova": "MD", "Russia": "RU", "Romania": "RO"}
 OUT = Path("station-status.json")
-USER_AGENT = "SolomudRadioHealthCheck/2.0"
+USER_AGENT = "SolomudRadioHealthCheck/2.1"
+MIRROR_ATTEMPTS = 2
+COUNTRY_PAUSE_SECONDS = 0.75
+
+
+def load_previous_report():
+    try:
+        data = json.loads(OUT.read_text(encoding="utf-8"))
+        if isinstance(data, dict) and isinstance(data.get("stations"), dict):
+            return data
+    except (OSError, json.JSONDecodeError):
+        pass
+    return {"stations": {}, "countries": {}}
 
 
 def get_stations(code):
-    """Fetch a complete country list, retrying transient DNS/network failures."""
-    last_error = None
+    """Fetch a country list by trying each fixed mirror with bounded retries."""
+    errors = []
     for host in API_HOSTS:
-        for attempt in range(3):
+        for attempt in range(MIRROR_ATTEMPTS):
             try:
                 req = urllib.request.Request(
                     f"{host}/json/stations/bycountrycodeexact/{code}?hidebroken=true&limit=1000",
@@ -32,12 +44,14 @@ def get_stations(code):
                     rows = json.loads(response.read().decode("utf-8"))
                 if isinstance(rows, list) and rows:
                     return rows
-                last_error = RuntimeError(f"{host} returned an empty station list for {code}")
+                errors.append(f"{host}: empty/invalid list")
             except Exception as exc:
-                last_error = exc
-            if attempt < 2:
-                time.sleep(1.5 * (attempt + 1))
-    raise RuntimeError(f"Radio Browser API unavailable for {code}: {last_error}")
+                errors.append(f"{host}: {type(exc).__name__}: {exc}")
+            if attempt + 1 < MIRROR_ATTEMPTS:
+                time.sleep(1.0)
+        # Brief pause before moving to the next mirror.
+        time.sleep(1.0)
+    raise RuntimeError(f"Radio Browser API unavailable for {code}: {'; '.join(errors)}")
 
 
 def probe(url):
@@ -88,11 +102,43 @@ def probe(url):
 
 def main():
     checked_at = time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())
-    jobs = []
+    previous = load_previous_report()
+    previous_stations = previous.get("stations", {})
+    statuses = {}
     country_stats = {}
+    jobs = []
+
     for country, code in COUNTRIES.items():
-        rows = get_stations(code)
-        country_stats[code] = {"discovered": len(rows), "tested": 0, "working": 0}
+        try:
+            rows = get_stations(code)
+        except Exception as exc:
+            # Keep this country's last known report intact instead of discarding
+            # good results for other countries because the directory API is down.
+            old_rows = {
+                uuid: dict(item) for uuid, item in previous_stations.items()
+                if isinstance(item, dict) and item.get("country") == country
+            }
+            if not old_rows:
+                raise RuntimeError(
+                    f"Cannot refresh {code}, and no previous country data exists: {exc}"
+                ) from exc
+            statuses.update(old_rows)
+            old_stats = previous.get("countries", {}).get(code, {})
+            country_stats[code] = {
+                "discovered": int(old_stats.get("discovered", len(old_rows))),
+                "tested": int(old_stats.get("tested", len(old_rows))),
+                "working": sum(1 for item in old_rows.values() if item.get("working")),
+                "reusedPrevious": len(old_rows),
+                "refreshError": str(exc)[:500],
+            }
+            print(f"{code}: API unavailable; preserved {len(old_rows)} previous station records.")
+            time.sleep(COUNTRY_PAUSE_SECONDS)
+            continue
+
+        country_stats[code] = {
+            "discovered": len(rows), "tested": 0, "working": 0,
+            "reusedPrevious": 0,
+        }
         for station in rows:
             uuid = station.get("stationuuid")
             if not uuid:
@@ -102,6 +148,7 @@ def main():
                 if value and value.lower().startswith("https://")
             ))
             jobs.append((uuid, station.get("name", ""), country, code, candidates))
+        time.sleep(COUNTRY_PAUSE_SECONDS)
 
     def check(job):
         uuid, name, country, code, candidates = job
@@ -124,18 +171,18 @@ def main():
             "checkedAt": checked_at,
         }
 
-    statuses = {}
     with ThreadPoolExecutor(max_workers=24) as pool:
         futures = [pool.submit(check, job) for job in jobs]
         for future in as_completed(futures):
             uuid, result = future.result()
             statuses[uuid] = result
-            code = next(code for code, country in ((v, k) for k, v in COUNTRIES.items()) if country == result["country"])
+            code = next(code for country, code in COUNTRIES.items()
+                        if country == result["country"])
             country_stats[code]["tested"] += 1
             if result["working"]:
                 country_stats[code]["working"] += 1
 
-    # Never replace the last known-good report with an empty or failed scan.
+    # Refuse to overwrite a country's prior known-good data with an empty scan.
     empty_countries = [
         code for code, stats in country_stats.items()
         if stats["discovered"] == 0 or stats["working"] == 0
@@ -152,10 +199,11 @@ def main():
         "countries": country_stats,
         "stations": statuses,
     }, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-    total_working = sum(item["working"] for item in statuses.values())
-    print(f"Checked {len(statuses)} streams; {total_working} passed audio/HTTPS checks.")
+    total_working = sum(1 for item in statuses.values() if item.get("working"))
+    print(f"Checked/preserved {len(statuses)} station records; {total_working} working.")
     for code, stats in country_stats.items():
-        print(f"{code}: {stats['working']} working / {stats['tested']} tested")
+        print(f"{code}: {stats['working']} working / {stats['tested']} tested"
+              + (f" / {stats['reusedPrevious']} reused" if stats['reusedPrevious'] else ""))
 
 
 if __name__ == "__main__":
