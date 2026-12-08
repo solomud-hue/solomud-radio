@@ -8,6 +8,7 @@ from concurrent.futures import ThreadPoolExecutor, as_completed
 from pathlib import Path
 
 API_HOSTS = [
+    "https://all.api.radio-browser.info",
     "https://de1.api.radio-browser.info",
     "https://at1.api.radio-browser.info",
     "https://nl1.api.radio-browser.info",
@@ -18,19 +19,24 @@ USER_AGENT = "SolomudRadioHealthCheck/2.0"
 
 
 def get_stations(code):
+    """Fetch a complete country list, retrying transient DNS/network failures."""
     last_error = None
     for host in API_HOSTS:
-        try:
-            req = urllib.request.Request(
-                f"{host}/json/stations/bycountrycodeexact/{code}?hidebroken=true&limit=1000",
-                headers={"User-Agent": USER_AGENT, "Accept": "application/json"},
-            )
-            with urllib.request.urlopen(req, timeout=15) as response:
-                rows = json.loads(response.read().decode("utf-8"))
-            if isinstance(rows, list):
-                return rows
-        except Exception as exc:
-            last_error = exc
+        for attempt in range(3):
+            try:
+                req = urllib.request.Request(
+                    f"{host}/json/stations/bycountrycodeexact/{code}?hidebroken=true&limit=1000",
+                    headers={"User-Agent": USER_AGENT, "Accept": "application/json"},
+                )
+                with urllib.request.urlopen(req, timeout=20) as response:
+                    rows = json.loads(response.read().decode("utf-8"))
+                if isinstance(rows, list) and rows:
+                    return rows
+                last_error = RuntimeError(f"{host} returned an empty station list for {code}")
+            except Exception as exc:
+                last_error = exc
+            if attempt < 2:
+                time.sleep(1.5 * (attempt + 1))
     raise RuntimeError(f"Radio Browser API unavailable for {code}: {last_error}")
 
 
