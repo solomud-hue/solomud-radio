@@ -180,3 +180,9 @@ img[src=""],img:not([src]){display:none!important}
 section.world-clock[aria-label="Местное время"]{display:block!important;visibility:visible!important;opacity:1!important;position:relative!important;height:auto!important;min-height:0!important;overflow:visible!important}
 section.world-clock .clock-grid{display:grid!important;visibility:visible!important}
 section.world-clock .clock-card{display:block!important;visibility:visible!important}
+
+/* Compact local clocks are displayed inside their country cards. */
+.country-clock{display:flex!important;align-items:baseline;gap:6px;margin-top:5px;color:#bfe8e2!important;white-space:nowrap}
+.country-clock time{font-size:14px;font-weight:800;line-height:1.1;letter-spacing:.025em;font-variant-numeric:tabular-nums;color:#fff}
+.country-clock span{font-size:9px;color:#9ebcba}
+@media(max-width:600px){.country-clock{gap:4px;margin-top:3px}.country-clock time{font-size:12px}.country-clock span{font-size:8px}}
