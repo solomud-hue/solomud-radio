@@ -1,45 +1,41 @@
 # Station reports: Cloudflare Pages setup
 
-The station-report endpoint is deployed as a Pages Function at `/api/report`.
+Station reports are stored in Cloudflare KV. There is no Telegram bot, external messaging service, bot token, or chat ID.
 
 ## 1. Create and bind the KV namespace
 
 1. In Cloudflare, open **Workers & Pages → solomudradio → Settings → Bindings**.
 2. Add a **KV namespace** binding named `REPORTS_KV`.
-3. Select the namespace created for Solomud station reports (for example, `SOLOMUD_REPORTS`).
-4. Add the binding separately to **Production** and **Preview** environments if the dashboard presents environment-specific binding controls.
+3. Select the namespace for Solomud station reports (for example, `SOLOMUD_REPORTS`).
+4. Add the binding to both **Preview** and **Production** environments.
 
-The function fails closed with `server_not_configured` if the binding is absent. It stores `dedup:<sha256>` keys for 900 seconds. KV is eventually consistent, so simultaneous requests in different edge locations can still race; this is best-effort deduplication, not a globally atomic lock.
+No environment variables or encrypted secrets are required for reports.
 
-## 2. Add Telegram secrets
+## 2. How reports are stored
 
-Under **Settings → Variables and Secrets** (the exact label may vary):
+Each accepted report is saved as a JSON value under a key beginning with `report:`. The value contains the station name, country, selected reason, stream URL, creation time, and a hashed station identifier. Reports expire automatically after **30 days**.
 
-- `TELEGRAM_BOT_TOKEN` — encrypted secret containing the bot token.
-- `TELEGRAM_CHAT_ID` — encrypted secret containing the destination chat ID.
+A separate `dedup:<sha256>` key prevents another report for the same station for **15 minutes**. Cloudflare KV is eventually consistent, so simultaneous requests at different edge locations can still race; this is best-effort deduplication, not a globally atomic lock.
 
-Add both to **Production** and **Preview**. Never put either value in frontend code, repository files, or client-visible logs. Trigger a new deployment after changing bindings or variables.
+To inspect reports, open the bound KV namespace in the Cloudflare dashboard and view keys beginning with `report:`. Do not expose the namespace or its contents publicly.
 
-The function calls `https://api.telegram.org/bot<TOKEN>/sendMessage`.
+## 3. Optional edge rate limiting
 
-## 3. Add an edge rate-limit rule
-
-In **Security → WAF → Rate limiting rules**, create a rule scoped to:
+In **Security → WAF → Rate limiting rules**, a rule can be scoped to:
 
 ```
 (http.request.uri.path eq "/api/report" and http.request.method eq "POST")
 ```
 
-Choose a conservative per-IP threshold suitable for the site's expected traffic (for example, 5 requests per 60 seconds) and a mitigation period supported by the plan/UI. Apply the rule to the production hostname and Preview hostname if Preview testing should also be rate-limited.
+A conservative example is 5 requests per 60 seconds per IP, if supported by the account plan. Apply it to the production hostname and Preview hostname as appropriate.
 
-Cloudflare's rate-limit counters can be scoped by edge location and plan capabilities vary. Treat this as an additional perimeter control, not as a globally atomic counter. The endpoint also validates same-host Origin/Referer, uses a honeypot, restricts reason values, limits payload size, and deduplicates by station in KV.
+The endpoint also validates same-host Origin/Referer, uses a honeypot, restricts reason values, limits payload size, and deduplicates by station in KV.
 
-## 4. Preview verification checklist
+## 4. Preview verification
 
-- Confirm the Preview deployment has the `REPORTS_KV` binding and both encrypted Telegram secrets.
-- Confirm the function returns a generic configuration error if any required binding/secret is missing.
-- Send one report and verify the Telegram message contains station, country, reason, stream URL, and hashed station ID.
-- Send a second report for the same station within 15 minutes and verify the UI displays the duplicate message.
+- Confirm the Preview deployment has the `REPORTS_KV` binding.
+- Submit one report and verify a `report:` record appears in KV.
+- Submit another report for the same station within 15 minutes and verify the UI reports that it was already reported.
 - Test all four reasons and all three UI languages.
 - Confirm `POST /api/report` is not intercepted or cached by the Service Worker.
 - Verify an unrelated Origin is rejected with HTTP 403.
