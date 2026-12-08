@@ -1,4 +1,4 @@
-const CACHE_NAME = "solomud-radio-shell-v11";
+const CACHE_NAME = "solomud-radio-shell-v12";
 const SHELL_FILES = ["./", "./manifest.webmanifest", "./icons/radio.svg"];
 
 self.addEventListener("install", event => {
@@ -23,7 +23,7 @@ self.addEventListener("fetch", event => {
   if (request.method !== "GET" || url.pathname.startsWith("/api/")) return;
   if (url.origin !== self.location.origin) return;
 
-  // Keep streams, APKs, and the current station report out of the shell cache.
+  // Keep streams, APKs, and live station status out of the shell cache.
   if (url.pathname === "/api/stream" || url.pathname.endsWith(".apk") || url.pathname.endsWith("/station-status.json")) {
     event.respondWith(fetch(request));
     return;
