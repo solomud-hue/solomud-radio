@@ -1437,7 +1437,7 @@ async function tryAutoSkipNextStation(failedStation,reason){
  const start=ids.indexOf(failedId);
  const ordered=start>=0?[...ids.slice(start+1),...ids.slice(0,start)]:ids;
  const nextId=ordered.find(id=>id!==failedId&&!brokenStationIds.has(id));
- if(consecutiveSkipFailures>=MAX_AUTO_SKIP_FAILURES||!nextId){
+ if(consecutiveSkipFailures>MAX_AUTO_SKIP_FAILURES||!nextId){
   wantsPlayback=false;switchingStream=false;playing=false;stopListening();
   consecutiveSkipFailures=0;
   setPlaybackState("allFailed");updatePlayer();render();return;
