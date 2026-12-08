@@ -78,7 +78,7 @@ body{
 .install-help summary:hover{color:#fff}
 .install-help ol{margin:10px 0 8px;padding-left:20px;line-height:1.7}
 .install-help p{margin:6px 0 0;font-size:11px}
-.install-help #installApp{display:inline-flex!important;margin-top:10px}
+.install-help #installApp:not([hidden]){display:inline-flex!important;margin-top:10px}
 .countries{gap:14px;margin:22px 0 26px}
 .country{
   height:clamp(112px,13vw,158px);border-radius:18px;
