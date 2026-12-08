@@ -1,8 +1,8 @@
 const ALLOWED_REASONS = {
-  no_sound: "🔇 Нет звука",
-  stream_error: "⚠️ Ошибка потока",
-  wrong_station: "📻 Не та станция",
-  other: "💬 Другое"
+  no_sound: "Нет звука",
+  stream_error: "Ошибка потока",
+  wrong_station: "Не та станция",
+  other: "Другое"
 };
 
 function jsonResponse(payload, status = 200) {
@@ -13,14 +13,6 @@ function jsonResponse(payload, status = 200) {
       "Cache-Control": "no-store"
     }
   });
-}
-
-function escapeHtml(value) {
-  return String(value ?? "")
-    .replace(/&/g, "&amp;")
-    .replace(/</g, "&lt;")
-    .replace(/>/g, "&gt;")
-    .replace(/"/g, "&quot;");
 }
 
 async function sha256Hex(value) {
@@ -56,7 +48,7 @@ export async function onRequestPost({ request, env }) {
     return jsonResponse({ ok: false, error: "forbidden_origin" }, 403);
   }
 
-  if (!env.REPORTS_KV || !env.TELEGRAM_BOT_TOKEN || !env.TELEGRAM_CHAT_ID) {
+  if (!env.REPORTS_KV) {
     return jsonResponse({ ok: false, error: "server_not_configured" }, 500);
   }
 
@@ -86,7 +78,7 @@ export async function onRequestPost({ request, env }) {
   }
 
   if (typeof body.website === "string" && body.website.trim()) {
-    return jsonResponse({ ok: true, status: "sent" }, 200);
+    return jsonResponse({ ok: true, status: "received" }, 200);
   }
 
   const stationName = typeof body.stationName === "string" ? body.stationName.trim().slice(0, 120) : "";
@@ -124,44 +116,28 @@ export async function onRequestPost({ request, env }) {
     return jsonResponse({ ok: true, status: "already_reported" }, 200);
   }
 
-  // Reserve before contacting Telegram; if delivery fails, release the key.
+  const now = new Date().toISOString();
+  const reportId = crypto.randomUUID();
+  const reportKey = "report:" + Date.now() + ":" + reportId;
+  const report = {
+    id: reportId,
+    createdAt: now,
+    station: stationName,
+    country: country || "—",
+    reason: reasonKey,
+    reasonLabel: ALLOWED_REASONS[reasonKey],
+    streamUrl: parsedStream.href,
+    stationHash: stationKey
+  };
+
+  // KV is eventually consistent; this is best-effort deduplication.
   try {
-    await env.REPORTS_KV.put(dedupKey, String(Date.now()), { expirationTtl: 900 });
+    await env.REPORTS_KV.put(dedupKey, reportId, { expirationTtl: 900 });
+    await env.REPORTS_KV.put(reportKey, JSON.stringify(report), { expirationTtl: 2592000 });
   } catch {
+    await env.REPORTS_KV.delete(dedupKey).catch(() => {});
     return jsonResponse({ ok: false, error: "storage_unavailable" }, 503);
   }
 
-  const messageText = [
-    "🚨 <b>Жалоба на радиостанцию</b>",
-    "",
-    "📻 <b>Станция:</b> " + escapeHtml(stationName),
-    "🌍 <b>Страна:</b> " + escapeHtml(country || "—"),
-    "❓ <b>Причина:</b> " + escapeHtml(ALLOWED_REASONS[reasonKey]),
-    "🔗 <b>Поток:</b> <code>" + escapeHtml(parsedStream.href) + "</code>",
-    "🆔 <b>ID:</b> <code>" + stationKey + "</code>"
-  ].join("\n");
-
-  const telegramUrl = "https://api.telegram.org/bot" + env.TELEGRAM_BOT_TOKEN + "/sendMessage";
-  try {
-    const telegramResponse = await fetch(telegramUrl, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({
-        chat_id: env.TELEGRAM_CHAT_ID,
-        text: messageText,
-        parse_mode: "HTML",
-        disable_web_page_preview: true
-      })
-    });
-    const telegramResult = await telegramResponse.json().catch(() => null);
-    if (!telegramResponse.ok || !telegramResult || telegramResult.ok !== true) {
-      await env.REPORTS_KV.delete(dedupKey).catch(() => {});
-      return jsonResponse({ ok: false, error: "telegram_error" }, 502);
-    }
-  } catch {
-    await env.REPORTS_KV.delete(dedupKey).catch(() => {});
-    return jsonResponse({ ok: false, error: "telegram_unavailable" }, 502);
-  }
-
-  return jsonResponse({ ok: true, status: "sent" }, 200);
+  return jsonResponse({ ok: true, status: "received" }, 200);
 }
