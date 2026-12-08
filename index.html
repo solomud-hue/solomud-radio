@@ -981,16 +981,8 @@ function renderPlaybackStatus(){
  const copy=playbackCopy[language]||playbackCopy.ru;
  const message=copy[playbackState]+(playbackAttempt?" ("+playbackAttempt+"/"+(isHitFm2000s(current)?4:3)+")":"");
  for(const id of ["status","stationScreenHint"]){const el=$(id);if(el){el.textContent=message;el.setAttribute("role","status");el.setAttribute("aria-live","polite")}}
- for(const id of ["playerRecovery","screenRecovery"]){
-  let box=$(id);if(!box){box=document.createElement("div");box.id=id;box.className="recovery-actions";
-   const retry=document.createElement("button"),other=document.createElement("button");retry.type=other.type="button";
-   retry.addEventListener("click",()=>{if(current)playStation(current,{preserveClosedScreen:true})});
-   other.addEventListener("click",()=>changeStation(1));box.append(retry,other);
-   $(id==="playerRecovery"?"status":"stationScreenHint").insertAdjacentElement("afterend",box);
-  }
-  box.hidden=playbackState!=="failed";box.children[0].textContent=copy.retry;box.children[1].textContent=copy.other;
-  box.children[1].disabled=![...document.querySelectorAll("#stations [data-station]")].some(card=>card.dataset.station!==stationId(current));
- }
+ // Remove legacy recovery controls instead of offering retry/another station.
+ for(const id of ["playerRecovery","screenRecovery"]){const box=$(id);if(box)box.remove()}
 }
 function stopPlayback(){
  if(nativeRadio)nativeCommand({type:"pause"});
