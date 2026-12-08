@@ -1385,6 +1385,7 @@ async function playStation(s,options={}){
  const request=++streamRequest;++eqRequest;if(cancelStreamAttempt)cancelStreamAttempt();
  clearTimeout(waitingTimer);waitingTimer=null;switchingStream=true;wantsPlayback=true;
  current=s;rememberLastStation(s);updateListenerCount();playing=false;activeStreamUrl=null;
+ updateShareLinks(s);
  $("nowName").textContent=s.name;
  if(!options.preserveClosedScreen||$("stationScreen").classList.contains("open"))openStationScreen(s);
  $("nowMeta").textContent=(s.stationCountry?countries[s.stationCountry].flag+" · ":"")+(s.bitrate?s.bitrate+" "+tr("кбит/с"):tr("Качество зависит от станции"));
@@ -1484,7 +1485,8 @@ function updateShareLinks(s){
  $("shareStatus").textContent="";
 }
 async function copyStationLink(){
- const url=new URL(location.pathname,location.origin).toString();
+ if(!current){$("shareStatus").textContent=tr("Сначала выберите станцию");return}
+ const url=stationShareUrl(current);
  try{await navigator.clipboard.writeText(url)}
  catch(error){
   try{
