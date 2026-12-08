@@ -1,14 +1,20 @@
-const CACHE_NAME = "solomud-radio-shell-v8";
+const CACHE_NAME = "solomud-radio-shell-v9";
 const SHELL_FILES = ["./", "./manifest.webmanifest", "./icons/radio.svg"];
 
 self.addEventListener("install", event => {
-  event.waitUntil(caches.open(CACHE_NAME).then(cache => cache.addAll(SHELL_FILES)));
-  self.skipWaiting();
+  event.waitUntil((async () => {
+    const cache = await caches.open(CACHE_NAME);
+    await cache.addAll(SHELL_FILES);
+    await self.skipWaiting();
+  })());
 });
 
 self.addEventListener("activate", event => {
-  event.waitUntil(caches.keys().then(keys => Promise.all(keys.filter(key => key.startsWith("solomud-radio-shell-") && key !== CACHE_NAME).map(key => caches.delete(key)))));
-  self.clients.claim();
+  event.waitUntil((async () => {
+    const keys = await caches.keys();
+    await Promise.all(keys.filter(key => key.startsWith("solomud-radio-shell-") && key !== CACHE_NAME).map(key => caches.delete(key)));
+    await self.clients.claim();
+  })());
 });
 
 self.addEventListener("fetch", event => {
@@ -20,6 +26,18 @@ self.addEventListener("fetch", event => {
   // Keep streams, APKs, and the current station report out of the shell cache.
   if (url.pathname === "/api/stream" || url.pathname.endsWith(".apk") || url.pathname.endsWith("/station-status.json")) {
     event.respondWith(fetch(request));
+    return;
+  }
+
+  // Quality-refresh assets must revalidate on every online load; use cache only offline.
+  if (url.pathname.endsWith("/quality-refresh.css") || url.pathname.endsWith("/quality-refresh.js")) {
+    event.respondWith(fetch(request).then(response => {
+      if (response.ok) {
+        const copy = response.clone();
+        caches.open(CACHE_NAME).then(cache => cache.put(request, copy));
+      }
+      return response;
+    }).catch(() => caches.match(request)));
     return;
   }
 
