@@ -1469,8 +1469,8 @@ function openStationScreen(s){
  $("stationScreenCountry").textContent=(s.stationCountry?countries[s.stationCountry].flag+" ":"📻 ")+tr(({Moldova:"Молдова",Russia:"Россия",Romania:"Румыния"})[s.stationCountry||country]||s.stationCountry||country);
  $("stationScreenMeta").textContent=(s.bitrate?s.bitrate+" "+tr("кбит/с"):tr("Качество зависит от станции"))+" · Solomud Web Radio";
  const logo=$("stationScreenLogo"),cover=stationCover(s.name);
- logo.onerror=()=>{logo.onerror=null;logo.style.display="none";const old=$("stationScreenLogoFallback");if(old)old.remove();const el=document.createElement("div");el.id="stationScreenLogoFallback";el.className="station-screen-logo station-screen-logo-fallback";el.style.setProperty("--cover-hue",cover.hue);el.textContent=cover.mark;logo.insertAdjacentElement("afterend",el)};
- logo.style.display="block";const old=$("stationScreenLogoFallback");if(old)old.remove();logo.src=stationArtwork(s);
+ logo.hidden=true;logo.onerror=()=>{logo.onerror=null;logo.hidden=true;const old=$("stationScreenLogoFallback");if(old)old.remove();const el=document.createElement("div");el.id="stationScreenLogoFallback";el.className="station-screen-logo station-screen-logo-fallback";el.style.setProperty("--cover-hue",cover.hue);el.textContent=cover.mark;logo.insertAdjacentElement("afterend",el)};
+ const old=$("stationScreenLogoFallback");if(old)old.remove();const artwork=stationArtwork(s);if(artwork){logo.src=artwork;logo.hidden=false;}
  renderPlaybackStatus();
 }
 function closeStationScreen(){$("stationScreen").classList.remove("open");$("stationScreen").setAttribute("aria-hidden","true")}
