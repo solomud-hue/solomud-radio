@@ -905,6 +905,7 @@ body.eq-fullscreen-open{overflow:hidden}
 <script>
 const countries={Moldova:{flag:"🇲🇩",title:"Радио Молдовы"},Russia:{flag:"🇷🇺",title:"Радио России"},Romania:{flag:"🇷🇴",title:"Радио Румынии"},Dixi:{flag:"📻",title:"Каналы HIT FM"}};
 const SVOE_FM={stationuuid:"d36206f1-a504-4507-8201-d631b3a59f8c",name:"Своё FM",url:"https://h.getradio.me/svoefm/hls.m3u8",url_resolved:"https://h.getradio.me/svoefm/hls.m3u8",country:"Russia",countrycode:"RU",stationCountry:"Russia",tags:"deep house, dance",bitrate:128,hls:1};
+const SVOE_FM_FALLBACK="https://relay.radiotoolkit.com/svoefm";
 const KEKS_FM={stationuuid:"f045c029-c883-460a-854c-dedc80e78e8f",name:"Кекс FM",url:"https://dorognoe.hostingradio.ru/keksfm64.aac",url_resolved:"https://dorognoe.hostingradio.ru/keksfm64.aac",country:"Russia",countrycode:"RU",stationCountry:"Russia",tags:"pop",bitrate:64};
 function isKeksFM(s){return s.stationuuid===KEKS_FM.stationuuid || /^(?:кекс|keks|kex|kx)[\s-]*(?:fm|фм)$/i.test(String(s.name||"").trim());}
 function russianStationRank(s){
@@ -1327,6 +1328,7 @@ function isHitFm2000s(s){
 function isHitFm2000sStream(url){return url===HIT_FM_2000S_URL}
 function streamCandidates(s){
  if(isHitFm2000s(s))return [HIT_FM_2000S_URL];
+ if(s&&s.stationuuid===SVOE_FM.stationuuid)return [SVOE_FM.url_resolved,SVOE_FM_FALLBACK];
  const out=[],stationCountry=String(s.stationCountry||s.countrycode||country).toLowerCase();
  if(stationCountry==='moldova'||stationCountry==='md'){
   if(/megapolis\s*fm/i.test(s.name||''))out.push('https://megapolisfm.md:8443/886');
