@@ -1446,7 +1446,11 @@ async function connectStationStreams(station,request,recovering){
     // The browser rejected autoplay, not the station stream. Keep the station
     // selected and retry immediately on the first real user interaction.
     autoplayResumePending=true;switchingStream=false;wantsPlayback=false;playing=false;
-    setPlaybackState("paused");updatePlayer();return;
+    // Autoplay was blocked by the browser, not paused by the listener.
+    // Show an explicit play prompt instead of the misleading "Paused" state.
+    setPlaybackState("ready");updatePlayer();
+    $("stationScreenHint").textContent=tr("Нажми ▶, чтобы включить эфир");
+    return;
    }
    audio.pause();audio.removeAttribute("src");audio.load();
   }
