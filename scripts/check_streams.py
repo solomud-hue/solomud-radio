@@ -129,6 +129,17 @@ def main():
             if result["working"]:
                 country_stats[code]["working"] += 1
 
+    # Never replace the last known-good report with an empty or failed scan.
+    empty_countries = [
+        code for code, stats in country_stats.items()
+        if stats["discovered"] == 0 or stats["working"] == 0
+    ]
+    if empty_countries:
+        raise RuntimeError(
+            "Refusing to publish an empty/unhealthy scan for: "
+            + ", ".join(empty_countries)
+        )
+
     OUT.write_text(json.dumps({
         "generatedAt": checked_at,
         "checked": len(statuses),
