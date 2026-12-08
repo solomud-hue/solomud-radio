@@ -681,7 +681,7 @@ body.eq-fullscreen-open{overflow:hidden}
 .clock-card small{display:none!important}
 @media(max-width:650px){.world-clock{margin:8px 0 14px!important;padding:7px 8px!important}.clock-grid{gap:5px!important}.clock-card{flex-direction:column;gap:2px;padding:6px 3px!important}.clock-card>span{font-size:9px!important}.clock-card time{font-size:15px!important}.world-clock-head h2{font-size:12px!important}}
 @media(max-width:390px){.clock-card time{font-size:14px!important}}
-</style><link rel="stylesheet" href="./quality-refresh.css?v=4">
+\n/* Keep the local clock visible and readable inside each country card. */\n.country-clock{display:flex!important;flex-direction:column;align-items:flex-start;gap:2px;margin-top:5px!important;color:#e3e9f6!important;font-size:inherit!important;line-height:1.2;text-shadow:0 1px 4px #000}\n.country-clock time{display:block;font-size:15px;font-weight:800;letter-spacing:.04em;font-variant-numeric:tabular-nums;color:#fff}\n.country-clock span{display:block;font-size:10px;font-weight:500;color:#d6e0f1}\n@media(max-width:650px){.country-clock{gap:1px;margin-top:3px!important}.country-clock time{font-size:12px}.country-clock span{font-size:8px}}\n@media(max-width:390px){.country-clock time{font-size:11px}.country-clock span{font-size:7px}}\n</style><link rel="stylesheet" href="./quality-refresh.css?v=4">
 </head>
 <body><main class="wrap">
 <header class="top"><div class="brand"><div class="logo-wrap"><img class="logo-photo" id="brandPhoto" src="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDABcQERQRDhcUEhQaGBcbIjklIh8fIkYyNSk5UkhXVVFIUE5bZoNvW2F8Yk5QcptzfIeLkpSSWG2grJ+OqoOPko3/2wBDARgaGiIeIkMlJUONXlBejY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY3/wAARCACcAFgDASIAAhEBAxEB/8QAGgAAAgMBAQAAAAAAAAAAAAAAAAECBAUDBv/EAC4QAAIBAwQABQIGAwEAAAAAAAECAAMEERIhMUEFEyJRYVJxMmKBobHBFELRkf/EABgBAAMBAQAAAAAAAAAAAAAAAAABAgME/8QAGxEBAQEAAwEBAAAAAAAAAAAAAAERAhIhMVH/2gAMAwEAAhEDEQA/AOsI4pszKKSigCijigCnKpVWmyghjqOAQM7zrKlxbgVUZXdWd98H49oULMUVJWWmA7am7PvJRkQJBBBwRxCEIGsxRxRAopKKAKKOKAKU72uKNSlkZwdX9S5KPiq5ooccNC/Di4DkAjgwkaW9FD+USUZFCEIEsxRxRGUUlEYBzqv5VMuVLAbkDmULi+IOkHHrHqX6ZoVFDU2Vs4I3xPPu6lRt6pPK4qRu06gq0w68NxKHirklKY45l4FaFqpbYKo/iZVDVdXql98nJhy/CjWRdKKvsAI44SyRhHCAWMRSwlHWwHAMsGzpknGZHaQ8Z0TEKCScAdmXGsXzsQZheIXakNSXpsH5heUGCr4gGZqagBTtqMo1BSZl0bAbYxI60UkhNRP1f8nMsSfvM7bVY7Xdw9ep6iMLsAOJf8Mt/Ko+Yw9T8fAmZSUPWRTwWAM9DjEvj76VKKSiMtJQhCML9OtobOMzuLtfplQjBikZD1dNyOsTNfw+yeuajoxJOSNWxnQxEw6nrH8aSil4ooKFXQMqBtMzuXvEzqvHPtgSj3Iqo7W211Sz9Y/megxPOU20urezAz0srimomRMmZEy0owjhGGuSj7MokHtkOSpIMakdyNSsBsJlNW4VKLIMmcjOruT3K11VFG3Z26GJaWDWYvUdzuSxMrdzs1RcYUcnucQRMln1PS0zqpIfdQZ5sET0Fm+u0pH8uJXFNdSJEyZkTNCRhGYRk1WSmp3OP1nN6QZcowImbe1jc1QofAG4ErrdV6LaUfK54E5+1W0mUqcGVr4IbOprGRjb7ztRqi4UMNuiD0Zw8YC07I7gliAJpvhMG3o+dUfHCIWP6Qr23lUqVQtnzRnGOJpWNuE8Nr1j+N1b9AJVvgBbWnv5cnPDPw6yp3CM9QthTjA7muiLTUKgAUcASv4bTFOyUjl/UZalyJoiMISgUIQgFFxQ0OF1a13GRicKfqfScjM73DYJ0DJP+xHOJ2srXz6euqo3OQcczn+LdbSoFQ01XUdyp/7FWOcJdDW4+k4AlynTSmMIMCZd1Vb/AC6uDsGxF2tOTHFktmJOKtMnb0tmQqWoq6dNyDpGAHGMCBGeJEg+8NpmFvbZcUzlPykETUoVfNpKxBDdhhgzJy68fsYea4GCTtxnqXOVibG1FKlnctVYoxzgZBluay6i+CEIRhVp27VxpIAJAJIHA6H9zSpr5dMLnYCUra6p0bQM7ZYk7D/yV61zVuDgnQh6E5bdayLde/SkNNP1t+0y3cs7MxGonJlulajRqdW52z3OF9tcsMDgYA6ihuWTFk+0AIZjBE/EiXGZLMNiYEEqeW2pG0n4ly1unqVQjEEH4lLA9p1tiEqh86cdmVLZSsasJJAr/hYH7Qm3aIxi2VJXugpJIxk47mxRootRjpAxgD42mb4YMXbfAx+81EPqqff+hOW/Wk+CrsPtmZFy61LhmXjM0r2o1OgpXbJmUW+BCGBzF1BRvECSZRJdRADOY5FT64AyJNaihdJAyOyJE8SCjU2/tGKv2lVKdRd8g8/EJxsKS172hSfOl2AOOYSol//Z" alt="Памятник"><div class="made"><span>MADE</span> <span>IN</span> <span>MOLDOVA</span></div><div class="powered">Powered by Solomud</div></div><span class="brand-word"><span class="brand-solomud">Solomud</span> <span class="brand-web">Web</span> <span class="brand-radio">Radio</span></span></div><div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;justify-content:flex-end"><div class="language-switcher" role="group" aria-label="Язык сайта"><button class="lang-btn active" type="button" data-lang="ru">РУС</button><button class="lang-btn" type="button" data-lang="en">ENG</button><button class="lang-btn" type="button" data-lang="ro">RO</button></div><div class="listener-count is-offline" id="listenerCount" aria-live="polite"><svg class="listener-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="7" r="3.7"></circle><path d="M4.4 20.5c0-4.2 3.4-7.5 7.6-7.5s7.6 3.3 7.6 7.5H4.4z"></path></svg><span class="listener-copy" id="listenerCopy">Слушателей: —</span></div></div>
@@ -1210,7 +1210,7 @@ async function load(){
  if(country==="Dixi"){data=DIXI_HIT_FM_STATIONS}else{
  for(const host of hosts){
   try{
-   const params=new URLSearchParams({countrycode:codes[country],hidebroken:"true",order:"clickcount",reverse:"true",limit:"1000"});
+   const params=new URLSearchParams({countrycode:codes[country],hidebroken:"false",order:"clickcount",reverse:"true",limit:"1000"});
    const res=await fetch(host+"/json/stations/search?"+params.toString(),{headers:{Accept:"application/json","User-Agent":"SolomudRadio/1.0"}});
    if(!res.ok)throw Error("HTTP "+res.status);
    const rows=await res.json();
@@ -1221,6 +1221,9 @@ async function load(){
   }catch(e){lastError=e}
  }
  }
+ const cacheKey="solomud-catalogue-v2-"+country;
+ if(data.length){try{localStorage.setItem(cacheKey,JSON.stringify(data.slice(0,500)))}catch(error){console.warn("Не удалось сохранить каталог:",error)}}
+ else{try{const cached=JSON.parse(localStorage.getItem(cacheKey)||"[]");if(Array.isArray(cached)&&cached.length){data=cached;lastError=null}}catch{}}
  const health=await healthPromise;
  if(loadRequest!==waveLoadRequest)return;
  const statusMap=health||{},seenStreams=new Set(),seenNames=new Set();
@@ -1240,7 +1243,7 @@ async function load(){
  all=candidates.filter(s=>{
   if(country==="Russia"&&/^звезда\s*тв/i.test(String(s.name||"").trim()))return false;
   const url=String(s.url_resolved||s.url||"").trim();
-  if(!s.name||!url||!/^https:\/\//i.test(url)||s.lastcheckok===0||/aquarelle|radio\s*manele\s*premium/i.test(s.name))return false;
+  if(!s.name||!url||!/^https:\/\//i.test(url)||/aquarelle|radio\s*manele\s*premium/i.test(s.name))return false;
   let streamKey=url;
   try{const parsed=new URL(url);parsed.hash="";parsed.hostname=parsed.hostname.toLowerCase().replace(/^www\./,"");parsed.pathname=parsed.pathname.replace(/\/+$/,"");streamKey=parsed.toString()}catch{}
   const nameKey=String(s.name).normalize("NFKD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/[^a-z0-9а-яё]+/gi," ").trim();
@@ -1279,7 +1282,10 @@ async function load(){
    }
   }
   all.slice(0,4).forEach(preconnectStation);render();
-  if(stationToResume)playStation(stationToResume,{preserveClosedScreen:true});
+  // Do not call playStation a second time when the early startup attempt is already playing:
+  // playStation toggles the current station off on a same-station request.
+  // If the early attempt is still connecting or was blocked, retry with the fresh catalogue record.
+  if(stationToResume&&!(playing&&current&&stationId(current)===stationId(stationToResume)))playStation(stationToResume,{preserveClosedScreen:true,force:true});
   if(pendingSharedStation){
    const shared=findStation(pendingSharedStation);pendingSharedStation=null;
    if(shared)playStation(shared,{preserveClosedScreen:true});
