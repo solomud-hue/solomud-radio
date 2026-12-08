@@ -2114,7 +2114,7 @@ function initAtmosphere(){
 const restoredLastStation=restoreLastStation();
 // Resolve the saved station against the freshly loaded catalogue before playback.
 // Cached stream URLs can expire or become unavailable; never start them before refresh.
-let pendingAutoResumeStation=restoredLastStation&&!pendingSharedStation?restoredLastStation:null;
+let pendingAutoResumeStation=!pendingSharedStation?(restoredLastStation||SVOE_FM):null;
 if(pendingAutoResumeStation&&["Moldova","Russia","Romania","Dixi"].includes(pendingAutoResumeStation.stationCountry))country=pendingAutoResumeStation.stationCountry;
 initWebMediaSession();
 if(nativeRadio)nativeCommand({type:"state"});
