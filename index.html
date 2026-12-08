@@ -1282,7 +1282,7 @@ async function load(){
   if(stationToResume)playStation(stationToResume,{preserveClosedScreen:true});
   if(pendingSharedStation){
    const shared=findStation(pendingSharedStation);pendingSharedStation=null;
-   if(shared){current=shared;$("nowName").textContent=shared.name;$("nowMeta").textContent=(shared.stationCountry?countries[shared.stationCountry].flag+" · ":"")+(shared.bitrate?shared.bitrate+" "+tr("кбит/с"):tr("Качество зависит от станции"));openStationScreen(shared);$("stationScreenHint").textContent=tr("Нажми ▶, чтобы включить эфир");updatePlayer();updateListenerCount();}
+   if(shared)playStation(shared,{preserveClosedScreen:true});
   }
   return;
 }
