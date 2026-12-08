@@ -176,3 +176,7 @@ img[src=""],img:not([src]){display:none!important}
   html{scroll-behavior:auto}
   *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
 }
+/* Keep the country clocks visible in the live page layout. */
+section.world-clock[aria-label="Местное время"]{display:block!important;visibility:visible!important;opacity:1!important;position:relative!important;height:auto!important;min-height:0!important;overflow:visible!important}
+section.world-clock .clock-grid{display:grid!important;visibility:visible!important}
+section.world-clock .clock-card{display:block!important;visibility:visible!important}
