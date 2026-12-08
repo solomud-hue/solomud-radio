@@ -683,14 +683,14 @@ body.eq-fullscreen-open{overflow:hidden}
 @media(max-width:390px){.clock-card time{font-size:14px!important}}
 
 /* Compact cultural clocks inside the country cards. */
-.country-clock{display:inline-flex!important;flex-direction:row!important;align-items:center;gap:8px;margin-top:8px!important;padding:6px 12px;border-radius:12px;background:rgba(15,18,28,.72);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid rgba(255,215,130,.28);box-shadow:0 4px 14px rgba(0,0,0,.35);font-variant-numeric:tabular-nums;color:#f8f5ee;font-size:.88rem;line-height:1.2;white-space:nowrap}
-.country-clock .clock-icon{font-size:1rem}
+.country-clock{display:inline-flex!important;flex-direction:row!important;align-items:center;gap:7px;margin-top:7px!important;padding:5px 10px;border-radius:11px;background:rgba(15,18,28,.72);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid rgba(255,215,130,.24);box-shadow:0 3px 10px rgba(0,0,0,.28);font-variant-numeric:tabular-nums;color:#f8f5ee;font-size:.82rem;line-height:1.2;white-space:nowrap}
+.country-clock .clock-icon{font-size:.9rem}
 .country-clock .clock-city{font-weight:600;color:#ffd98e;letter-spacing:.02em}
-.country-clock .clock-time{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace;font-weight:700;font-size:.95rem;color:#fff}
+.country-clock .clock-time{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace;font-weight:700;font-size:.86rem;color:#fff}
 .country-clock .clock-sep{opacity:.45}
-.country-clock .clock-phase{font-size:.9rem}
-@media(max-width:650px){.country-clock{gap:5px;margin-top:5px!important;padding:5px 8px;font-size:.76rem}.country-clock .clock-time{font-size:.82rem}.country-clock .clock-icon,.country-clock .clock-phase{font-size:.85rem}}
-@media(max-width:390px){.country-clock{gap:4px;padding:4px 6px;font-size:.7rem}.country-clock .clock-time{font-size:.75rem}}
+.country-clock .clock-phase{font-size:.82rem}
+@media(max-width:650px){.country-clock{gap:4px;margin-top:4px!important;padding:4px 7px;font-size:.72rem}.country-clock .clock-time{font-size:.76rem}.country-clock .clock-icon,.country-clock .clock-phase{font-size:.78rem}}
+@media(max-width:390px){.country-clock{gap:3px;padding:3px 5px;font-size:.68rem}.country-clock .clock-time{font-size:.72rem}}
 </style><link rel="stylesheet" href="./quality-refresh.css?v=5">
 </head>
 <body><main class="wrap">
@@ -1254,7 +1254,7 @@ async function load(){
  all=candidates.filter(s=>{
   if(country==="Russia"&&/^звезда\s*тв/i.test(String(s.name||"").trim()))return false;
   const url=String(s.url_resolved||s.url||"").trim();
-  if(!s.name||!url||!/^https?:\/\//i.test(url)||/aquarelle|radio\s*manele\s*premium/i.test(s.name))return false;
+  if(!s.name||!url||!/^https:\/\//i.test(url)||/aquarelle|radio\s*manele\s*premium/i.test(s.name))return false;
   let streamKey=url;
   try{const parsed=new URL(url);parsed.hash="";parsed.hostname=parsed.hostname.toLowerCase().replace(/^www\./,"");parsed.pathname=parsed.pathname.replace(/\/+$/,"");streamKey=parsed.toString()}catch{}
   const nameKey=String(s.name).normalize("NFKD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/[^a-z0-9а-яё]+/gi," ").trim();
@@ -2137,7 +2137,7 @@ if(nativeRadio)nativeCommand({type:"state"});
 initAtmosphere();
 initReceiver();
 $("waveSurprise").addEventListener("click",surpriseWave);renderMyWave();
-updateWorldClocks();setInterval(updateWorldClocks,1000);translatePage();setLanguage(language);if(pendingAutoResumeStation&&!pendingSharedStation)playStation(pendingAutoResumeStation,{preserveClosedScreen:true,force:true});selectCountry(country);
+updateWorldClocks();setInterval(updateWorldClocks,1000);translatePage();setLanguage(language);selectCountry(country);
 const installButton=$("installApp");let deferredInstallPrompt=null;
 function appIsInstalled(){return window.matchMedia("(display-mode: standalone)").matches||navigator.standalone===true}
 function refreshInstallButton(){installButton.hidden=appIsInstalled()}
