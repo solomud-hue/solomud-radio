@@ -1,0 +1,178 @@
+/* Solomud Radio — quality refresh, layered over the existing player */
+:root{
+  --bg:#061519;--panel:#10252b;--muted:#a6bbc0;--line:#24434a;
+  --accent:#43d9bd;--mint:#70f0d5;--refresh-glass:rgba(13,35,40,.78);
+}
+html{scroll-behavior:smooth}
+body{
+  background:
+    radial-gradient(ellipse at 12% 0%,rgba(27,171,145,.18),transparent 36%),
+    radial-gradient(ellipse at 92% 8%,rgba(35,125,163,.17),transparent 34%),
+    linear-gradient(180deg,#061519 0%,#07191f 58%,#061319 100%);
+  letter-spacing:.005em;
+}
+.wrap{width:min(100%,1420px);max-width:1420px;padding:24px clamp(16px,3vw,38px) 170px}
+.top{
+  position:relative;z-index:5;align-items:center;gap:14px;
+  padding:12px 16px;border:1px solid rgba(134,222,213,.16);
+  border-radius:20px;background:rgba(7,25,30,.94);
+  box-shadow:0 12px 36px rgba(0,0,0,.2);
+}
+.brand{gap:12px;font-size:clamp(18px,2vw,22px)}
+.logo-photo{border-radius:14px;border-color:rgba(255,255,255,.2)}
+.language-switcher{background:rgba(255,255,255,.045);border-color:rgba(255,255,255,.12)}
+.lang-btn{padding:8px 11px}
+.lang-btn.active{background:linear-gradient(135deg,#176d65,#17566b);color:#fff}
+.listener-count{border-radius:999px}
+.platform-downloads{display:none!important}
+#installApp{display:none!important}
+.hero{
+  min-height:0;margin:20px 0 18px;padding:clamp(26px,4vw,54px);
+  border:1px solid rgba(110,231,211,.18);border-radius:30px;
+  background:
+    radial-gradient(ellipse at 82% 20%,rgba(48,197,181,.16),transparent 42%),
+    linear-gradient(118deg,rgba(15,47,51,.96),rgba(10,31,42,.93) 56%,rgba(13,34,47,.94));
+  box-shadow:0 24px 70px rgba(0,0,0,.24),inset 0 1px rgba(255,255,255,.06);
+  overflow:hidden;
+}
+.hero-copy{width:72%;max-width:780px}
+.hero-kicker{gap:10px}
+.hero .live{background:rgba(46,202,172,.14);border:1px solid rgba(91,237,207,.32);box-shadow:none;color:#8ff5dc}
+.hero .eyebrow{color:#9bbfc0;font-size:11px;letter-spacing:2px}
+.hero h1{
+  max-width:720px;margin:16px 0 12px;
+  font-size:clamp(36px,5.2vw,66px);line-height:1.02;letter-spacing:-.045em;
+  background:linear-gradient(100deg,#fff 5%,#c5fff0 54%,#83dfff 100%);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+  -webkit-text-fill-color:transparent;text-shadow:none;white-space:normal;
+}
+.hero p{max-width:620px;color:#b5cbd0;font-size:clamp(14px,1.5vw,17px);line-height:1.65}
+.hero-art{width:min(29%,360px);min-width:220px;filter:drop-shadow(0 18px 34px rgba(27,219,203,.2))}
+.hero-headphones{max-height:270px;object-fit:contain}
+.hero-actions{
+  display:grid;grid-template-columns:minmax(0,1fr) minmax(220px,.82fr);
+  align-items:center;gap:16px;margin-top:24px;max-width:760px;
+}
+.hero-download-wrap{display:flex;flex-direction:column;align-items:flex-start;gap:8px;min-width:0}
+#androidDownload{
+  display:inline-flex;align-items:center;justify-content:center;gap:11px;
+  min-height:54px;padding:13px 22px;border:1px solid rgba(176,255,236,.52);
+  border-radius:15px;background:linear-gradient(110deg,#6af0cb,#48c9c6 58%,#5db8e9);
+  color:#06251f;font:850 15px/1.2 system-ui,sans-serif;text-decoration:none;
+  box-shadow:0 10px 26px rgba(45,205,177,.2),inset 0 1px rgba(255,255,255,.6);
+  transition:transform .18s,filter .18s,box-shadow .18s;
+}
+#androidDownload:hover{transform:translateY(-2px);filter:brightness(1.05);box-shadow:0 14px 30px rgba(45,205,177,.28)}
+#androidDownload span:first-child{font-size:21px}
+.download-meta{display:flex;flex-wrap:wrap;gap:7px 12px;color:#a8c6c6;font-size:11px}
+.download-meta span{display:inline-flex;align-items:center;gap:5px}
+.download-meta span::before{content:"";width:5px;height:5px;border-radius:50%;background:#55e5c3;box-shadow:0 0 8px #55e5c3}
+.auto-benefit{
+  min-width:0;padding:13px 15px;border:1px solid rgba(116,220,207,.2);
+  border-radius:15px;background:rgba(2,18,24,.28);
+}
+.auto-benefit strong{display:block;color:#eafff9;font-size:13px;letter-spacing:.01em}
+.auto-benefit p{margin:4px 0 0;color:#a6c3c4;font-size:11px;line-height:1.5}
+.install-help{grid-column:1/-1;color:#b8cdce;font-size:12px}
+.install-help summary{display:inline-flex;align-items:center;gap:7px;cursor:pointer;color:#a9eee0;font-weight:700}
+.install-help summary:hover{color:#fff}
+.install-help ol{margin:10px 0 8px;padding-left:20px;line-height:1.7}
+.install-help p{margin:6px 0 0;font-size:11px}
+.install-help #installApp:not([hidden]){display:inline-flex!important;margin-top:10px}
+.countries{gap:14px;margin:22px 0 26px}
+.country{
+  height:clamp(112px,13vw,158px);border-radius:18px;
+  border-color:rgba(133,216,205,.18);
+  box-shadow:0 10px 26px rgba(0,0,0,.16);
+}
+.country-info{padding:16px 17px}
+.country strong{font-size:clamp(16px,1.7vw,21px)}
+.country small{font-size:11px;color:#d3e4e4}
+.country:hover,.country.active{transform:translateY(-3px);border-color:#55e2c6;box-shadow:0 14px 34px rgba(31,199,171,.14)}
+.atmosphere,.my-wave,.world-clock{
+  border-color:rgba(125,210,199,.16);box-shadow:0 12px 34px rgba(0,0,0,.13)
+}
+.atmosphere{padding:18px 20px;background:rgba(12,35,40,.64)}
+.atmosphere-head h2{font-size:17px}
+.theme-choice{border-color:rgba(255,255,255,.1);border-radius:13px;background:rgba(255,255,255,.035)}
+.theme-choice:hover{border-color:var(--eq-a);background:rgba(255,255,255,.07)}
+.eq-panel{border-radius:17px}
+.eq-canvas{height:138px}
+.my-wave{border-radius:22px;background:radial-gradient(ellipse at 90% 0%,rgba(83,219,185,.13),transparent 46%),linear-gradient(125deg,#102b2b,#0b2029)}
+.toolbar{gap:10px}
+.search,.select,.viewtab,.genre-chip{border-radius:13px}
+.search{min-height:46px;padding-inline:15px}
+.viewtab{padding:10px 15px}
+.station{
+  border:1px solid rgba(134,220,210,.14);border-radius:16px;
+  background:linear-gradient(120deg,rgba(17,46,52,.92),rgba(12,35,43,.94));
+  box-shadow:0 8px 22px rgba(0,0,0,.12);transition:transform .18s,border-color .18s,box-shadow .18s;
+}
+.station:hover{transform:translateY(-2px);border-color:rgba(89,224,198,.55);box-shadow:0 13px 28px rgba(0,0,0,.2)}
+.station.playing{border-color:#53e2c3;box-shadow:0 0 0 1px rgba(83,226,195,.2),0 10px 28px rgba(0,0,0,.18)}
+.play,.mainplay{transition:transform .16s,filter .16s,box-shadow .16s}
+.play:hover,.mainplay:hover{transform:scale(1.045);filter:brightness(1.07)}
+.world-clock{margin-top:28px;padding:13px 16px;background:rgba(10,30,35,.55)}
+footer{margin-top:26px;padding-top:22px;border-top:1px solid rgba(142,212,205,.14);color:#91aeb2}
+footer .world-clock{margin:0 0 18px}
+#bottomPlayer{
+  border-top:1px solid rgba(94,224,201,.36);
+  background:rgba(5,20,25,.97);
+  box-shadow:0 -12px 38px rgba(0,0,0,.24);
+}
+.playerinner{max-width:1380px}
+.status{color:#c4dedb}
+.station-screen{backdrop-filter:none}
+/* Avoid expensive backdrop filters on phones and in-car head units. */
+@media(max-width:900px),(hover:none){
+  .top,#bottomPlayer{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+  .top{background:#07191e}
+  #bottomPlayer{background:#051419}
+}
+.station-screen-inner{background:radial-gradient(ellipse at 50% 10%,rgba(38,151,135,.22),transparent 50%),linear-gradient(145deg,#10272c,#061519 68%,#0b2832)}
+button,a,input,select{ -webkit-tap-highlight-color:transparent }
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{
+  outline:2px solid #7af0d7!important;outline-offset:3px
+}
+img[src=""],img:not([src]){display:none!important}
+@media(max-width:900px){
+  .hero{padding:28px}.hero-copy{width:74%}.hero-art{width:25%;min-width:160px}
+  .hero-actions{grid-template-columns:1fr;max-width:520px}
+  .auto-benefit{max-width:520px}
+}
+@media(max-width:650px){
+  .wrap{padding:12px 12px 145px}
+  .top{padding:10px 11px;border-radius:16px;gap:10px}
+  .brand{font-size:17px;gap:8px}.logo-photo{width:38px;height:38px}
+  .hero{margin:13px 0 14px;padding:20px 17px;border-radius:22px;min-height:0;align-items:center}
+  .hero-copy{width:74%}.hero-art{width:25%;min-width:0}
+  .hero h1{font-size:clamp(27px,7.5vw,40px);line-height:1.04;margin:12px 0 8px}
+  .hero p{font-size:12px;line-height:1.5}
+  .hero .eyebrow{font-size:9px;letter-spacing:.8px}
+  .hero .live{font-size:9px}
+  .hero-actions{gap:10px;margin-top:17px}
+  #androidDownload{width:100%;min-height:48px;padding:12px 14px;font-size:13px;border-radius:13px}
+  .auto-benefit{padding:10px 12px}
+  .auto-benefit strong{font-size:12px}
+  .auto-benefit p{font-size:10px}
+  .install-help{font-size:11px}
+  .countries{gap:7px;margin:15px 0 18px}
+  .country{height:100px;border-radius:13px}
+  .country-info{padding:8px}
+  .country strong{font-size:12px}.country small{font-size:8px}
+  .atmosphere{padding:12px;border-radius:16px}
+  .eq-canvas{height:110px}
+  .my-wave{padding:15px;border-radius:17px}
+  .world-clock{padding:10px;margin-top:18px}
+  footer{font-size:11px}
+}
+@media(max-width:380px){
+  .hero{padding:17px 13px}.hero h1{font-size:25px}
+  .hero-copy{width:76%}.hero-art{width:22%}
+  .country{height:88px}
+  .country strong{font-size:11px}
+}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+}
