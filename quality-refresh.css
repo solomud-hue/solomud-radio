@@ -15,8 +15,8 @@ body{
 .top{
   position:relative;z-index:5;align-items:center;gap:14px;
   padding:12px 16px;border:1px solid rgba(134,222,213,.16);
-  border-radius:20px;background:rgba(7,25,30,.76);
-  box-shadow:0 12px 36px rgba(0,0,0,.2);backdrop-filter:blur(18px);
+  border-radius:20px;background:rgba(7,25,30,.94);
+  box-shadow:0 12px 36px rgba(0,0,0,.2);
 }
 .brand{gap:12px;font-size:clamp(18px,2vw,22px)}
 .logo-photo{border-radius:14px;border-color:rgba(255,255,255,.2)}
@@ -117,12 +117,18 @@ footer{margin-top:26px;padding-top:22px;border-top:1px solid rgba(142,212,205,.1
 footer .world-clock{margin:0 0 18px}
 #bottomPlayer{
   border-top:1px solid rgba(94,224,201,.36);
-  background:rgba(5,20,25,.92);backdrop-filter:blur(20px);
+  background:rgba(5,20,25,.97);
   box-shadow:0 -12px 38px rgba(0,0,0,.24);
 }
 .playerinner{max-width:1380px}
 .status{color:#c4dedb}
-.station-screen{backdrop-filter:blur(8px)}
+.station-screen{backdrop-filter:none}
+/* Avoid expensive backdrop filters on phones and in-car head units. */
+@media(max-width:900px),(hover:none){
+  .top,#bottomPlayer{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+  .top{background:#07191e}
+  #bottomPlayer{background:#051419}
+}
 .station-screen-inner{background:radial-gradient(ellipse at 50% 10%,rgba(38,151,135,.22),transparent 50%),linear-gradient(145deg,#10272c,#061519 68%,#0b2832)}
 button,a,input,select{ -webkit-tap-highlight-color:transparent }
 button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{
