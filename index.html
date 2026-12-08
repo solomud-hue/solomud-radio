@@ -1406,7 +1406,7 @@ async function connectStationStreams(station,request,recovering){
   if(request!==streamRequest||!wantsPlayback)return;
   setPlaybackState(recovering||i>0?"recovering":"connecting",i+1);
   try{
-   await tryStreamOnce(urls[i]);
+   await tryStream(urls[i]);
    if(request!==streamRequest||!wantsPlayback)return;
    activeStreamUrl=urls[i];switchingStream=false;playing=true;
    brokenStationIds.delete(stationId(station));consecutiveSkipFailures=0;
