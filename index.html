@@ -1660,7 +1660,7 @@ function tryStream(url){
  const analyse=!!eqContext&&!needsPlainAudio(url)&&!eqPlainStreams.has(url);
  resetSpectrumElement(analyse);
  try{await tryStreamOnce(url)}catch(error){
- if(generation!==eqRequest)throw error;
+ if(generation!==eqRequest||error?.name==="AbortError"||error?.name==="NotAllowedError")throw error;
  if(!analyse)throw error;
  eqPlainStreams.add(url);resetSpectrumElement(false);await tryStreamOnce(url);
  }
