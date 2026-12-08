@@ -134,7 +134,7 @@ button,a,input,select{ -webkit-tap-highlight-color:transparent }
 button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{
   outline:2px solid #7af0d7!important;outline-offset:3px
 }
-img[src=""]{display:none!important}
+img[src=""],img:not([src]){display:none!important}
 @media(max-width:900px){
   .hero{padding:28px}.hero-copy{width:74%}.hero-art{width:25%;min-width:160px}
   .hero-actions{grid-template-columns:1fr;max-width:520px}
