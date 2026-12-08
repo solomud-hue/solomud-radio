@@ -29,20 +29,13 @@ async function sha256Hex(value) {
   return Array.from(new Uint8Array(digest), byte => byte.toString(16).padStart(2, "0")).join("");
 }
 
-function isAllowedHost(hostname) {
-  return hostname === "solomudradio.pages.dev" ||
-    hostname.endsWith(".solomudradio.pages.dev") ||
-    hostname === "localhost" ||
-    hostname === "127.0.0.1";
-}
-
 function isTrustedOrigin(request) {
   const requestUrl = new URL(request.url);
   const requestHost = requestUrl.hostname;
   const origin = request.headers.get("Origin");
   const referer = request.headers.get("Referer");
 
-  if (!isAllowedHost(requestHost)) return false;
+  if (!requestHost || (requestUrl.protocol !== "https:" && requestHost !== "localhost" && requestHost !== "127.0.0.1")) return false;
   if (!origin && !referer) return false;
 
   for (const value of [origin, referer]) {
