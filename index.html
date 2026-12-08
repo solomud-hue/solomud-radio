@@ -1552,7 +1552,7 @@ $("previousStation").addEventListener("click",()=>changeStation(-1));
 $("nextStation").addEventListener("click",()=>changeStation(1));
 $("toggle").addEventListener("click",()=>{if(!current)restoreLastStation();if(!current)return;if(wantsPlayback){stopPlayback();return}playStation(current,{preserveClosedScreen:true})});
 onAudio("playing",()=>{if(!wantsPlayback)return;if(current){rememberWave(current);rememberLastStation(current)}clearTimeout(waitingTimer);waitingTimer=null;waitingTimer=null;warmedStationId=current?stationId(current):null;playing=true;setPlaybackState("playing");markListening();updatePlayer();render()});
-onAudio("timeupdate",()=>{if(!wantsPlayback||audio.paused||audio.currentTime<=.2||!current)return;brokenStationIds.delete(stationId(current));consecutiveSkipFailures=0});
+onAudio("timeupdate",()=>{if(!wantsPlayback||switchingStream||audio.paused||audio.currentTime<=.2||!current)return;brokenStationIds.delete(stationId(current));consecutiveSkipFailures=0});
 let bufferStartTime=0;
 function clearBufferingOnProgress(){
  // AAC can resume samples without emitting another "playing" event.
