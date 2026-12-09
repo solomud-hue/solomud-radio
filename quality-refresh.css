@@ -188,55 +188,53 @@ section.world-clock .clock-card{display:block!important;visibility:visible!impor
 @media(max-width:600px){.country-clock{gap:4px;margin-top:3px}.country-clock time{font-size:12px}.country-clock span{font-size:8px}}
 
 
-/* Country-card clocks: override legacy positioning and narrow-screen hide rules. */
+/* Country-card clocks: keep the compact single-line layout visible in every card. */
 .country-info .country-clock,
-.country-info small.country-clock,
-.country-info #clockMoldova,
-.country-info #clockRussia,
-.country-info #clockRomania{
-  position:static!important;
+.country-info small.country-clock{
+  position:relative!important;
   inset:auto!important;
-  display:flex!important;
-  flex-direction:column!important;
-  align-items:flex-start!important;
+  display:inline-flex!important;
+  flex-direction:row!important;
+  flex-wrap:nowrap!important;
+  align-items:center!important;
   justify-content:flex-start!important;
-  gap:2px!important;
-  width:auto!important;
-  height:auto!important;
+  gap:4px!important;
+  width:max-content!important;
   max-width:100%!important;
+  height:auto!important;
+  min-height:0!important;
   margin:5px 0 0!important;
-  padding:0!important;
+  padding:3px 5px!important;
   overflow:visible!important;
   visibility:visible!important;
   opacity:1!important;
-  white-space:normal!important;
+  white-space:nowrap!important;
   color:#e3e9f6!important;
-  font-size:12px!important;
-  line-height:1.2!important;
+  font-size:10px!important;
+  line-height:1.15!important;
   z-index:2!important;
 }
 .country-info .country-clock time{
-  display:block!important;
+  display:inline!important;
   position:static!important;
+  flex:none!important;
   color:#fff!important;
-  font-size:15px!important;
+  font-size:11px!important;
   font-weight:800!important;
-  line-height:1.2!important;
+  line-height:1.15!important;
   font-variant-numeric:tabular-nums!important;
 }
 .country-info .country-clock span{
-  display:block!important;
+  display:inline!important;
   position:static!important;
+  flex:none!important;
   color:#d6e0f1!important;
-  font-size:10px!important;
-  line-height:1.2!important;
+  font-size:9px!important;
+  line-height:1.15!important;
 }
 @media(max-width:650px){
   .country-info .country-clock,
-  .country-info small.country-clock,
-  .country-info #clockMoldova,
-  .country-info #clockRussia,
-  .country-info #clockRomania{gap:1px!important;margin-top:3px!important}
-  .country-info .country-clock time{font-size:12px!important}
+  .country-info small.country-clock{gap:3px!important;margin-top:3px!important;padding:2px 3px!important}
+  .country-info .country-clock time{font-size:9px!important}
   .country-info .country-clock span{font-size:8px!important}
 }
