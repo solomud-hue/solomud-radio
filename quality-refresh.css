@@ -272,3 +272,44 @@ section.world-clock .clock-card{display:block!important;visibility:visible!impor
     min-height:112px!important;
   }
 }
+
+
+/* V Radio-inspired compact landscape layout for in-car Android displays. */
+@media screen and (min-width:760px) and (max-height:760px) and (orientation:landscape){
+  body{overflow-x:hidden}
+  .wrap{width:100%;max-width:none;margin:0;padding:12px 18px 104px}
+  .top,.hero,.atmosphere,.my-wave,.notice,footer,.world-clock{display:none!important}
+  .countries{display:flex;gap:8px;margin:0 0 10px;padding:2px 2px 7px;overflow-x:auto;scrollbar-width:thin}
+  .country{display:flex;flex:0 0 auto;align-items:center;justify-content:center;min-width:124px;height:44px;padding:7px 14px;border-radius:10px}
+  .country-identity{min-height:0;margin:0;gap:0}
+  .country-art{display:none}
+  .country-info{padding:0}
+  .country strong{font-size:14px}
+  .country-clock{display:none!important}
+  .sectionhead{margin:5px 0 8px}
+  .sectionhead h2{font-size:16px}
+  .count{font-size:11px}
+  .viewtabs{display:flex;flex-wrap:nowrap;gap:8px;margin:0 0 8px;overflow-x:auto;scrollbar-width:none}
+  .viewtabs::-webkit-scrollbar,.countries::-webkit-scrollbar,.genre-filters::-webkit-scrollbar{display:none}
+  .viewtab{flex:0 0 auto;min-height:38px;padding:8px 14px;border-radius:10px;white-space:nowrap}
+  .toolbar{display:flex;gap:8px;margin:8px 0;flex-wrap:nowrap}
+  .search{min-width:0;min-height:40px;padding:9px 12px;border-radius:10px}
+  .select{min-height:40px;padding:8px 10px;border-radius:10px}
+  .filter-bar{display:flex;align-items:center;gap:8px;flex-wrap:nowrap;margin:0 0 8px}
+  .genre-filters{display:flex;flex-wrap:nowrap;gap:6px;overflow-x:auto;scrollbar-width:none}
+  .genre-chip{flex:0 0 auto;padding:7px 11px;white-space:nowrap;border-radius:9px}
+  .adult-filter{flex:0 0 auto;white-space:nowrap}
+  .stations{display:grid;grid-template-columns:minmax(0,1fr);gap:0;overflow:hidden;border:1px solid var(--line);border-radius:12px;background:#0c141e}
+  .station{display:flex;align-items:center;gap:12px;min-height:66px;padding:8px 12px;border:0;border-bottom:1px solid rgba(255,255,255,.08);border-radius:0;background:transparent;box-shadow:none}
+  .station:last-child{border-bottom:0}
+  .station:hover{transform:none;box-shadow:none}
+  .station.playing{background:rgba(67,217,189,.09);box-shadow:inset 3px 0 #43d9bd}
+  .station-number{display:none}
+  .stationlogo{width:48px;height:48px;border-radius:9px}
+  .stationinfo strong{font-size:15px}
+  .stationinfo small{font-size:11px}
+  .fav{width:34px;height:34px;flex:none}
+  .play{width:36px;height:36px;flex:none}
+  #bottomPlayer{padding:8px 12px}
+  .playerinner{min-height:56px}
+}
