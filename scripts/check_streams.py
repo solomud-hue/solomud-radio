@@ -155,16 +155,27 @@ def main():
         best_latency = None
         last_reason = "https-required" if not candidates else "unavailable"
         for candidate in candidates:
-            ok, latency, reason = probe(candidate)
-            if latency is not None:
-                best_latency = latency if best_latency is None else min(best_latency, latency)
-            if ok:
+            # A single successful response is not enough to call a live stream stable.
+            # Require two consecutive successful decodes before publishing it.
+            sample_latencies = []
+            stable = True
+            for sample in range(2):
+                ok, latency, reason = probe(candidate)
+                if latency is not None:
+                    sample_latencies.append(latency)
+                    best_latency = latency if best_latency is None else min(best_latency, latency)
+                if not ok:
+                    stable = False
+                    last_reason = reason
+                    break
+                if sample == 0:
+                    time.sleep(0.35)
+            if stable and len(sample_latencies) == 2:
                 return uuid, {
-                    "working": True, "latencyMs": latency, "streamUrl": candidate,
-                    "reason": "decoded", "name": name, "country": country,
+                    "working": True, "latencyMs": max(sample_latencies), "streamUrl": candidate,
+                    "reason": "decoded-stable", "name": name, "country": country,
                     "checkedAt": checked_at,
                 }
-            last_reason = reason
         return uuid, {
             "working": False, "latencyMs": best_latency, "streamUrl": None,
             "reason": last_reason, "name": name, "country": country,
