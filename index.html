@@ -1243,7 +1243,7 @@ async function load(){
  if(!data.length&&health&&country!=="Dixi"){
   const wantedCountry=({Moldova:"Moldova",Russia:"Russia",Romania:"Romania"})[country];
   data=Object.entries(health).filter(([id,check])=>
-   check&&check.country===wantedCountry&&check.working===true&&/^https:\\/\\//i.test(String(check.streamUrl||""))
+   check&&check.country===wantedCountry&&check.working===true&&String(check.streamUrl||"").toLowerCase().startsWith("https://")
   ).map(([stationuuid,check])=>({
    stationuuid,name:String(check.name||"").trim(),url:check.streamUrl,url_resolved:check.streamUrl,
    country:wantedCountry,countrycode:codes[country],lastcheckok:1,bitrate:0,clickcount:0
