@@ -238,3 +238,37 @@ section.world-clock .clock-card{display:block!important;visibility:visible!impor
   .country-info .country-clock time{font-size:9px!important}
   .country-info .country-clock span{font-size:8px!important}
 }
+
+
+/* Reserve enough card height for the capital clock below the country name. */
+.countries > .country[data-country="Moldova"],
+.countries > .country[data-country="Russia"],
+.countries > .country[data-country="Romania"]{
+  height:auto!important;
+  min-height:150px!important;
+  overflow:visible!important;
+}
+.countries > .country .country-identity{
+  min-height:0!important;
+  height:auto!important;
+  align-items:center!important;
+  margin-bottom:0!important;
+}
+.countries > .country .country-info{
+  min-width:0!important;
+  overflow:visible!important;
+}
+@media(max-width:650px){
+  .countries > .country[data-country="Moldova"],
+  .countries > .country[data-country="Russia"],
+  .countries > .country[data-country="Romania"]{
+    min-height:116px!important;
+  }
+}
+@media(max-width:380px){
+  .countries > .country[data-country="Moldova"],
+  .countries > .country[data-country="Russia"],
+  .countries > .country[data-country="Romania"]{
+    min-height:112px!important;
+  }
+}
