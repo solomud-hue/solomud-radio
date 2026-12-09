@@ -1264,6 +1264,9 @@ async function load(){
   }
   if(String(s.countrycode||"").toUpperCase()==="RU"&&stationName.startsWith("радио ностальжи россия"))logo="https://cdn.freebiesupply.com/logos/large/2x/nostalgie-radio-logo-png-transparent.png";
   const enriched=logo?{...s,favicon:logo}:s;
+  // HIT FM channels are a curated catalogue with their own stream URLs;
+  // they are not entries in the country-wide station-status.json report.
+  if(country==="Dixi")return {...enriched,url_resolved:s.url_resolved||s.url,url:s.url_resolved||s.url};
   if(!check||check.working!==true||!check.streamUrl)return null;
   return {...enriched,url_resolved:check.streamUrl,url:check.streamUrl,verifiedLatencyMs:check.latencyMs};
  }).filter(Boolean);
