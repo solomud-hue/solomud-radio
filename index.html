@@ -1238,6 +1238,21 @@ async function load(){
  else{try{const cached=JSON.parse(localStorage.getItem(cacheKey)||"[]");if(Array.isArray(cached)&&cached.length){data=cached;lastError=null}}catch{}}
  const health=await healthPromise;
  if(loadRequest!==waveLoadRequest)return;
+ // If Radio Browser and the device cache are unavailable, rebuild the country
+ // catalogue from the latest server-side stream health report.
+ if(!data.length&&health&&country!=="Dixi"){
+  const wantedCountry=({Moldova:"Moldova",Russia:"Russia",Romania:"Romania"})[country];
+  data=Object.entries(health).filter(([id,check])=>
+   check&&check.country===wantedCountry&&check.working===true&&/^https:\\/\\//i.test(String(check.streamUrl||""))
+  ).map(([stationuuid,check])=>({
+   stationuuid,name:String(check.name||"").trim(),url:check.streamUrl,url_resolved:check.streamUrl,
+   country:wantedCountry,countrycode:codes[country],lastcheckok:1,bitrate:0,clickcount:0
+  })).filter(station=>station.name);
+  if(data.length){
+   lastError=null;
+   try{localStorage.setItem(cacheKey,JSON.stringify(data.slice(0,1000)))}catch(error){console.warn("Не удалось сохранить резервный каталог:",error)}
+  }
+ }
  const statusMap=health||{},seenStreams=new Set(),seenNames=new Set();
  const candidates=data.map(s=>{
   const check=statusMap[s.stationuuid];
