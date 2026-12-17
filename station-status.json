@@ -1,24 +1,27 @@
 {
-  "generatedAt": "2026-12-17T12:16:53Z",
+  "generatedAt": "2026-12-17T21:45:13Z",
   "checked": 2038,
   "countries": {
     "MD": {
       "discovered": 103,
       "tested": 103,
       "working": 84,
-      "reusedPrevious": 0
+      "reusedPrevious": 103,
+      "refreshError": "Radio Browser API unavailable for MD: https://de1.api.radio-browser.info: HTTPError: HTTP Error 503: Service Unavailable; https://de1.api.radio-browser.info: HTTPError: HTTP Error 503: Service Unavailable; https://nl1.api.radio-browser.info: URLError: <urlopen error [Errno -2] Name or service not known>; https://nl1.api.radio-browser.info: URLError: <urlopen error [Errno -2] Name or service not known>; https://at1.api.radio-browser.info: URLError: <urlopen error [Errno -2] Name or service not kn"
     },
     "RU": {
       "discovered": 1000,
       "tested": 1000,
       "working": 440,
-      "reusedPrevious": 0
+      "reusedPrevious": 1000,
+      "refreshError": "Radio Browser API unavailable for RU: https://de1.api.radio-browser.info: HTTPError: HTTP Error 503: Service Unavailable; https://de1.api.radio-browser.info: HTTPError: HTTP Error 503: Service Unavailable; https://nl1.api.radio-browser.info: URLError: <urlopen error [Errno -2] Name or service not known>; https://nl1.api.radio-browser.info: URLError: <urlopen error [Errno -2] Name or service not known>; https://at1.api.radio-browser.info: URLError: <urlopen error [Errno -2] Name or service not kn"
     },
     "RO": {
       "discovered": 935,
       "tested": 935,
       "working": 635,
-      "reusedPrevious": 0
+      "reusedPrevious": 935,
+      "refreshError": "Radio Browser API unavailable for RO: https://de1.api.radio-browser.info: HTTPError: HTTP Error 503: Service Unavailable; https://de1.api.radio-browser.info: HTTPError: HTTP Error 503: Service Unavailable; https://nl1.api.radio-browser.info: URLError: <urlopen error [Errno -2] Name or service not known>; https://nl1.api.radio-browser.info: URLError: <urlopen error [Errno -2] Name or service not known>; https://at1.api.radio-browser.info: URLError: <urlopen error [Errno -2] Name or service not kn"
     }
   },
   "stations": {
@@ -778,15 +781,6 @@
       "country": "Moldova",
       "checkedAt": "2026-12-17T12:16:53Z"
     },
-    "2fbdab35-f186-4174-ad01-1add40a71062": {
-      "working": false,
-      "latencyMs": null,
-      "streamUrl": null,
-      "reason": "https-required",
-      "name": " Chamber Pop",
-      "country": "Russia",
-      "checkedAt": "2026-12-17T12:16:53Z"
-    },
     "938ba257-1ac8-49a5-bf60-eb26f0fe75ec": {
       "working": true,
       "latencyMs": 2268,
@@ -803,15 +797,6 @@
       "reason": "decoded-stable",
       "name": "Radio Moldova Comrat",
       "country": "Moldova",
-      "checkedAt": "2026-12-17T12:16:53Z"
-    },
-    "9c086274-e3ed-41f4-b6ef-ebda241d49ac": {
-      "working": false,
-      "latencyMs": null,
-      "streamUrl": null,
-      "reason": "https-required",
-      "name": " Radio Kontinental",
-      "country": "Russia",
       "checkedAt": "2026-12-17T12:16:53Z"
     },
     "3fe8905d-738d-4ca7-964a-e539834c3227": {
@@ -832,15 +817,6 @@
       "country": "Moldova",
       "checkedAt": "2026-12-17T12:16:53Z"
     },
-    "6928b97f-56f2-459e-b7e8-d76997fd9802": {
-      "working": false,
-      "latencyMs": null,
-      "streamUrl": null,
-      "reason": "https-required",
-      "name": " Russian Punk rock",
-      "country": "Russia",
-      "checkedAt": "2026-12-17T12:16:53Z"
-    },
     "93a73902-6418-4e68-9fd8-0a97d68cd0b8": {
       "working": true,
       "latencyMs": 2784,
@@ -857,33 +833,6 @@
       "reason": "decoded-stable",
       "name": "xTream Radio",
       "country": "Moldova",
-      "checkedAt": "2026-12-17T12:16:53Z"
-    },
-    "55a2244e-8627-4343-92ec-84f34442c212": {
-      "working": false,
-      "latencyMs": null,
-      "streamUrl": null,
-      "reason": "https-required",
-      "name": " радио сердце Хакасии ",
-      "country": "Russia",
-      "checkedAt": "2026-12-17T12:16:53Z"
-    },
-    "c11d4f61-5df8-4f35-8911-e1b14b620831": {
-      "working": false,
-      "latencyMs": null,
-      "streamUrl": null,
-      "reason": "https-required",
-      "name": " Чапаевский Гостиный двор",
-      "country": "Russia",
-      "checkedAt": "2026-12-17T12:16:53Z"
-    },
-    "ff45c6e7-ca6c-4e72-82d3-3b438b48a0ef": {
-      "working": false,
-      "latencyMs": null,
-      "streamUrl": null,
-      "reason": "https-required",
-      "name": "-=- Relax-FM -=-",
-      "country": "Russia",
       "checkedAt": "2026-12-17T12:16:53Z"
     },
     "3053f150-96a3-4e94-bab5-bdd36cd9c455": {
@@ -958,15 +907,6 @@
       "country": "Moldova",
       "checkedAt": "2026-12-17T12:16:53Z"
     },
-    "e35e3676-58e2-48ba-94bf-e32cc024b7cb": {
-      "working": true,
-      "latencyMs": 1373,
-      "streamUrl": "https://radio.plaza.one/ogg",
-      "reason": "decoded-stable",
-      "name": " Nightwave Plaza ",
-      "country": "Russia",
-      "checkedAt": "2026-12-17T12:16:53Z"
-    },
     "4063ddb3-61a2-47ff-a61d-ef73813df792": {
       "working": true,
       "latencyMs": 1789,
@@ -983,6 +923,96 @@
       "reason": "decoded-stable",
       "name": "xTream Dance",
       "country": "Moldova",
+      "checkedAt": "2026-12-17T12:16:53Z"
+    },
+    "99e72877-1318-4375-8c4a-ddbdafe0e53c": {
+      "working": true,
+      "latencyMs": 2577,
+      "streamUrl": "https://streams.radiozum.md/listen/autoradio/autoradio",
+      "reason": "decoded-stable",
+      "name": "Авторадио Молдова",
+      "country": "Moldova",
+      "checkedAt": "2026-12-17T12:16:53Z"
+    },
+    "91900e91-4864-4ff0-b782-50817669c4ac": {
+      "working": true,
+      "latencyMs": 3676,
+      "streamUrl": "https://efir.retrofm.md:8000/retro",
+      "reason": "decoded-stable",
+      "name": "Retro FM Moldova",
+      "country": "Moldova",
+      "checkedAt": "2026-12-17T12:16:53Z"
+    },
+    "d50affa9-3feb-4d4e-8b8c-68edd727ad40": {
+      "working": true,
+      "latencyMs": 8058,
+      "streamUrl": "https://stream.newradio.md/stream",
+      "reason": "decoded-stable",
+      "name": "Новое Радио",
+      "country": "Moldova",
+      "checkedAt": "2026-12-17T12:16:53Z"
+    },
+    "2fbdab35-f186-4174-ad01-1add40a71062": {
+      "working": false,
+      "latencyMs": null,
+      "streamUrl": null,
+      "reason": "https-required",
+      "name": " Chamber Pop",
+      "country": "Russia",
+      "checkedAt": "2026-12-17T12:16:53Z"
+    },
+    "9c086274-e3ed-41f4-b6ef-ebda241d49ac": {
+      "working": false,
+      "latencyMs": null,
+      "streamUrl": null,
+      "reason": "https-required",
+      "name": " Radio Kontinental",
+      "country": "Russia",
+      "checkedAt": "2026-12-17T12:16:53Z"
+    },
+    "6928b97f-56f2-459e-b7e8-d76997fd9802": {
+      "working": false,
+      "latencyMs": null,
+      "streamUrl": null,
+      "reason": "https-required",
+      "name": " Russian Punk rock",
+      "country": "Russia",
+      "checkedAt": "2026-12-17T12:16:53Z"
+    },
+    "55a2244e-8627-4343-92ec-84f34442c212": {
+      "working": false,
+      "latencyMs": null,
+      "streamUrl": null,
+      "reason": "https-required",
+      "name": " радио сердце Хакасии ",
+      "country": "Russia",
+      "checkedAt": "2026-12-17T12:16:53Z"
+    },
+    "c11d4f61-5df8-4f35-8911-e1b14b620831": {
+      "working": false,
+      "latencyMs": null,
+      "streamUrl": null,
+      "reason": "https-required",
+      "name": " Чапаевский Гостиный двор",
+      "country": "Russia",
+      "checkedAt": "2026-12-17T12:16:53Z"
+    },
+    "ff45c6e7-ca6c-4e72-82d3-3b438b48a0ef": {
+      "working": false,
+      "latencyMs": null,
+      "streamUrl": null,
+      "reason": "https-required",
+      "name": "-=- Relax-FM -=-",
+      "country": "Russia",
+      "checkedAt": "2026-12-17T12:16:53Z"
+    },
+    "e35e3676-58e2-48ba-94bf-e32cc024b7cb": {
+      "working": true,
+      "latencyMs": 1373,
+      "streamUrl": "https://radio.plaza.one/ogg",
+      "reason": "decoded-stable",
+      "name": " Nightwave Plaza ",
+      "country": "Russia",
       "checkedAt": "2026-12-17T12:16:53Z"
     },
     "912b3e11-d18c-4adf-832c-d9006df71264": {
@@ -1003,15 +1033,6 @@
       "country": "Russia",
       "checkedAt": "2026-12-17T12:16:53Z"
     },
-    "99e72877-1318-4375-8c4a-ddbdafe0e53c": {
-      "working": true,
-      "latencyMs": 2577,
-      "streamUrl": "https://streams.radiozum.md/listen/autoradio/autoradio",
-      "reason": "decoded-stable",
-      "name": "Авторадио Молдова",
-      "country": "Moldova",
-      "checkedAt": "2026-12-17T12:16:53Z"
-    },
     "387753d6-20d0-4aaf-839c-2342b5ba9616": {
       "working": true,
       "latencyMs": 1854,
@@ -1019,15 +1040,6 @@
       "reason": "decoded-stable",
       "name": " Radio Gameplay ",
       "country": "Russia",
-      "checkedAt": "2026-12-17T12:16:53Z"
-    },
-    "91900e91-4864-4ff0-b782-50817669c4ac": {
-      "working": true,
-      "latencyMs": 3676,
-      "streamUrl": "https://efir.retrofm.md:8000/retro",
-      "reason": "decoded-stable",
-      "name": "Retro FM Moldova",
-      "country": "Moldova",
       "checkedAt": "2026-12-17T12:16:53Z"
     },
     "d37d5ee7-f91e-4e5d-893b-b27520abd20e": {
@@ -1298,15 +1310,6 @@
       "reason": "HTTPError",
       "name": "101.ru - Deep House",
       "country": "Russia",
-      "checkedAt": "2026-12-17T12:16:53Z"
-    },
-    "d50affa9-3feb-4d4e-8b8c-68edd727ad40": {
-      "working": true,
-      "latencyMs": 8058,
-      "streamUrl": "https://stream.newradio.md/stream",
-      "reason": "decoded-stable",
-      "name": "Новое Радио",
-      "country": "Moldova",
       "checkedAt": "2026-12-17T12:16:53Z"
     },
     "dbf9c0b5-32a9-4759-a5de-283a513ed8b0": {
@@ -9778,15 +9781,6 @@
       "country": "Russia",
       "checkedAt": "2026-12-17T12:16:53Z"
     },
-    "e05c63bb-1e04-4f5e-8b81-010b3fadaba5": {
-      "working": false,
-      "latencyMs": null,
-      "streamUrl": null,
-      "reason": "https-required",
-      "name": "A-Tentat",
-      "country": "Romania",
-      "checkedAt": "2026-12-17T12:16:53Z"
-    },
     "2e4e5639-0c44-454d-9106-e5adb5ce6e8b": {
       "working": true,
       "latencyMs": 3600,
@@ -9841,15 +9835,6 @@
       "country": "Russia",
       "checkedAt": "2026-12-17T12:16:53Z"
     },
-    "6b640433-b72e-4eae-aa2d-f1ee19a9374d": {
-      "working": false,
-      "latencyMs": 1116,
-      "streamUrl": null,
-      "reason": "URLError",
-      "name": "90s 3nergy",
-      "country": "Romania",
-      "checkedAt": "2026-12-17T12:16:53Z"
-    },
     "0d7a336c-2297-4b04-902f-2c1bdcba3f42": {
       "working": true,
       "latencyMs": 2314,
@@ -9868,15 +9853,6 @@
       "country": "Russia",
       "checkedAt": "2026-12-17T12:16:53Z"
     },
-    "2d6ae1d8-baea-11e9-acb2-52543be04c81": {
-      "working": false,
-      "latencyMs": null,
-      "streamUrl": null,
-      "reason": "https-required",
-      "name": "Agnus Rádió",
-      "country": "Romania",
-      "checkedAt": "2026-12-17T12:16:53Z"
-    },
     "a80db96d-5c79-44b2-998e-97b79cc7e0b6": {
       "working": true,
       "latencyMs": 3512,
@@ -9884,15 +9860,6 @@
       "reason": "decoded-stable",
       "name": "Programiqa",
       "country": "Russia",
-      "checkedAt": "2026-12-17T12:16:53Z"
-    },
-    "6ebd864a-a86b-4056-a8b7-4ec317884dfa": {
-      "working": false,
-      "latencyMs": null,
-      "streamUrl": null,
-      "reason": "https-required",
-      "name": "Alien Club Fantasy",
-      "country": "Romania",
       "checkedAt": "2026-12-17T12:16:53Z"
     },
     "75fb29e0-a3ee-4083-9255-fa1c273d2c09": {
@@ -9913,24 +9880,6 @@
       "country": "Russia",
       "checkedAt": "2026-12-17T12:16:53Z"
     },
-    "e8dd77bc-dc39-4bf0-8d30-1f71c5504e55": {
-      "working": true,
-      "latencyMs": 1674,
-      "streamUrl": "https://azura149fm.duckdns.org/listen/149fm/radio.mp3",
-      "reason": "decoded-stable",
-      "name": "149FM",
-      "country": "Romania",
-      "checkedAt": "2026-12-17T12:16:53Z"
-    },
-    "960e8eb0-0601-11e8-ae97-52543be04c81": {
-      "working": false,
-      "latencyMs": null,
-      "streamUrl": null,
-      "reason": "https-required",
-      "name": "Antena satelor",
-      "country": "Romania",
-      "checkedAt": "2026-12-17T12:16:53Z"
-    },
     "3c0192a8-c482-4aa0-a8bd-1149fd148df0": {
       "working": true,
       "latencyMs": 3981,
@@ -9947,6 +9896,114 @@
       "reason": "decoded-stable",
       "name": "Radio AI FM",
       "country": "Russia",
+      "checkedAt": "2026-12-17T12:16:53Z"
+    },
+    "27299bff-f0f3-49a6-8bad-3f1f6a96aad9": {
+      "working": true,
+      "latencyMs": 4079,
+      "streamUrl": "https://radiorecord.hostingradio.ru/pump96.aacp",
+      "reason": "decoded-stable",
+      "name": "Pump",
+      "country": "Russia",
+      "checkedAt": "2026-12-17T12:16:53Z"
+    },
+    "fc842c49-91d9-4a34-9aa9-ed49515f3285": {
+      "working": true,
+      "latencyMs": 4101,
+      "streamUrl": "https://stream.laut.fm/animklatu",
+      "reason": "decoded-stable",
+      "name": "Radio AnimKLATU",
+      "country": "Russia",
+      "checkedAt": "2026-12-17T12:16:53Z"
+    },
+    "54458f9f-7aa4-47b9-8e72-b2604275d8ee": {
+      "working": true,
+      "latencyMs": 4738,
+      "streamUrl": "https://radio7server.streamr.ru:8040/radio7256.mp3",
+      "reason": "decoded-stable",
+      "name": "Radio 7",
+      "country": "Russia",
+      "checkedAt": "2026-12-17T12:16:53Z"
+    },
+    "6c70c19c-5ced-4348-a343-42878821d89d": {
+      "working": true,
+      "latencyMs": 6338,
+      "streamUrl": "https://radio.dline-media.com/powerhit128",
+      "reason": "decoded-stable",
+      "name": "Power Hit (Мурманск)",
+      "country": "Russia",
+      "checkedAt": "2026-12-17T12:16:53Z"
+    },
+    "73753fc8-481c-474a-a626-4492c36062e3": {
+      "working": true,
+      "latencyMs": 4869,
+      "streamUrl": "https://emgregion.hostingradio.ru:8064/moscow.radio7.mp3",
+      "reason": "decoded-stable",
+      "name": "Radio 7 Moscow",
+      "country": "Russia",
+      "checkedAt": "2026-12-17T12:16:53Z"
+    },
+    "0a49a325-2d06-4e5c-9aab-77f47dad6abe": {
+      "working": true,
+      "latencyMs": 5788,
+      "streamUrl": "https://myradio24.org/98107",
+      "reason": "decoded-stable",
+      "name": "Radio 88 Ga Ga",
+      "country": "Russia",
+      "checkedAt": "2026-12-17T12:16:53Z"
+    },
+    "e05c63bb-1e04-4f5e-8b81-010b3fadaba5": {
+      "working": false,
+      "latencyMs": null,
+      "streamUrl": null,
+      "reason": "https-required",
+      "name": "A-Tentat",
+      "country": "Romania",
+      "checkedAt": "2026-12-17T12:16:53Z"
+    },
+    "6b640433-b72e-4eae-aa2d-f1ee19a9374d": {
+      "working": false,
+      "latencyMs": 1116,
+      "streamUrl": null,
+      "reason": "URLError",
+      "name": "90s 3nergy",
+      "country": "Romania",
+      "checkedAt": "2026-12-17T12:16:53Z"
+    },
+    "2d6ae1d8-baea-11e9-acb2-52543be04c81": {
+      "working": false,
+      "latencyMs": null,
+      "streamUrl": null,
+      "reason": "https-required",
+      "name": "Agnus Rádió",
+      "country": "Romania",
+      "checkedAt": "2026-12-17T12:16:53Z"
+    },
+    "6ebd864a-a86b-4056-a8b7-4ec317884dfa": {
+      "working": false,
+      "latencyMs": null,
+      "streamUrl": null,
+      "reason": "https-required",
+      "name": "Alien Club Fantasy",
+      "country": "Romania",
+      "checkedAt": "2026-12-17T12:16:53Z"
+    },
+    "e8dd77bc-dc39-4bf0-8d30-1f71c5504e55": {
+      "working": true,
+      "latencyMs": 1674,
+      "streamUrl": "https://azura149fm.duckdns.org/listen/149fm/radio.mp3",
+      "reason": "decoded-stable",
+      "name": "149FM",
+      "country": "Romania",
+      "checkedAt": "2026-12-17T12:16:53Z"
+    },
+    "960e8eb0-0601-11e8-ae97-52543be04c81": {
+      "working": false,
+      "latencyMs": null,
+      "streamUrl": null,
+      "reason": "https-required",
+      "name": "Antena satelor",
+      "country": "Romania",
       "checkedAt": "2026-12-17T12:16:53Z"
     },
     "4fd3e923-bb44-4209-91dc-f2e47e8defe1": {
@@ -10030,15 +10087,6 @@
       "country": "Romania",
       "checkedAt": "2026-12-17T12:16:53Z"
     },
-    "27299bff-f0f3-49a6-8bad-3f1f6a96aad9": {
-      "working": true,
-      "latencyMs": 4079,
-      "streamUrl": "https://radiorecord.hostingradio.ru/pump96.aacp",
-      "reason": "decoded-stable",
-      "name": "Pump",
-      "country": "Russia",
-      "checkedAt": "2026-12-17T12:16:53Z"
-    },
     "032cb68f-2fa4-43c4-94f9-2ce735951517": {
       "working": true,
       "latencyMs": 2869,
@@ -10046,24 +10094,6 @@
       "reason": "decoded-stable",
       "name": "Activ FM",
       "country": "Romania",
-      "checkedAt": "2026-12-17T12:16:53Z"
-    },
-    "fc842c49-91d9-4a34-9aa9-ed49515f3285": {
-      "working": true,
-      "latencyMs": 4101,
-      "streamUrl": "https://stream.laut.fm/animklatu",
-      "reason": "decoded-stable",
-      "name": "Radio AnimKLATU",
-      "country": "Russia",
-      "checkedAt": "2026-12-17T12:16:53Z"
-    },
-    "54458f9f-7aa4-47b9-8e72-b2604275d8ee": {
-      "working": true,
-      "latencyMs": 4738,
-      "streamUrl": "https://radio7server.streamr.ru:8040/radio7256.mp3",
-      "reason": "decoded-stable",
-      "name": "Radio 7",
-      "country": "Russia",
       "checkedAt": "2026-12-17T12:16:53Z"
     },
     "d4b22685-48c8-47db-b6f8-3afc57e0f53c": {
@@ -10091,24 +10121,6 @@
       "reason": "https-required",
       "name": "Autobaza Radio",
       "country": "Romania",
-      "checkedAt": "2026-12-17T12:16:53Z"
-    },
-    "6c70c19c-5ced-4348-a343-42878821d89d": {
-      "working": true,
-      "latencyMs": 6338,
-      "streamUrl": "https://radio.dline-media.com/powerhit128",
-      "reason": "decoded-stable",
-      "name": "Power Hit (Мурманск)",
-      "country": "Russia",
-      "checkedAt": "2026-12-17T12:16:53Z"
-    },
-    "73753fc8-481c-474a-a626-4492c36062e3": {
-      "working": true,
-      "latencyMs": 4869,
-      "streamUrl": "https://emgregion.hostingradio.ru:8064/moscow.radio7.mp3",
-      "reason": "decoded-stable",
-      "name": "Radio 7 Moscow",
-      "country": "Russia",
       "checkedAt": "2026-12-17T12:16:53Z"
     },
     "fba3f65a-9825-467c-a873-a9d4f361bc37": {
@@ -10163,15 +10175,6 @@
       "reason": "decoded-stable",
       "name": "Alpimur",
       "country": "Romania",
-      "checkedAt": "2026-12-17T12:16:53Z"
-    },
-    "0a49a325-2d06-4e5c-9aab-77f47dad6abe": {
-      "working": true,
-      "latencyMs": 5788,
-      "streamUrl": "https://myradio24.org/98107",
-      "reason": "decoded-stable",
-      "name": "Radio 88 Ga Ga",
-      "country": "Russia",
       "checkedAt": "2026-12-17T12:16:53Z"
     },
     "e4cf1428-a5fa-459f-b84d-be5b1ccf2d63": {
