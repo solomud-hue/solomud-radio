@@ -23,6 +23,14 @@ jobs:
         uses: actions/configure-pages@v5
         with:
           enablement: true
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - name: Transpile first-party JavaScript for legacy Chrome 46
+        run: |
+          npm install --no-save --no-package-lock @babel/core @babel/preset-env
+          node scripts/transpile-legacy.js
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
         with:
